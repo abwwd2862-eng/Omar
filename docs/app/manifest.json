@@ -1,0 +1,10 @@
+{
+  "name": "NABDH CASH — صناديق ومحاسبة صيدلية نبض",
+  "short_name": "NABDH CASH",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f4c5c",
+  "theme_color": "#0f4c5c",
+  "dir": "rtl",
+  "lang": "ar"
+}
