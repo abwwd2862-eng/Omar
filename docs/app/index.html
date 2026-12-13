@@ -4,32 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f4c5c" />
-  <title>NABDH CASH — صناديق ومحاسبة صيدلية نبض</title>
+  <title>NABDH CASH — صيدلية نبض</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --primary: #0f4c5c; --primary-dark: #09323d; --accent: #1b998b;
+      --wa-green: #075e54; --wa-bubble-me: #dcf8c6; --wa-bg: #efeae2;
       --danger: #c1121f; --warn: #d97706; --bg: #f1f5f9;
       --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 82px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
     .hidden { display: none !important; }
     .topbar {
       position: sticky; top: 0; z-index: 50;
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center;
+      color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
       box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
-    .topbar h1 { margin: 0; font-size: 1.05rem; font-weight: 800; }
-    .topbar small { display: block; opacity: 0.88; font-size: 0.76rem; }
-    .icon-btn { background: rgba(255,255,255,0.16); color: #fff; border: none; padding: 8px 11px; border-radius: 10px; font-weight: 700; cursor: pointer; }
-    .container { max-width: 960px; margin: 14px auto; padding: 0 12px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
-    .card h3 { margin: 0 0 10px; color: var(--primary); font-size: 1rem; }
-    .login-card { max-width: 420px; margin: 36px auto; }
-    label { display: block; font-weight: 700; font-size: 0.85rem; margin: 10px 0 4px; color: #334155; }
-    input, select, textarea { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; background: #fff; color: var(--text); }
+    .topbar h1 { margin: 0; font-size: 1.02rem; font-weight: 800; }
+    .topbar small { display: block; opacity: 0.88; font-size: 0.75rem; }
+    .icon-btn { background: rgba(255,255,255,0.18); color: #fff; border: none; padding: 7px 10px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.84rem; }
+    .container { max-width: 960px; margin: 12px auto; padding: 0 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    .card h3 { margin: 0 0 10px; color: var(--primary); font-size: 0.98rem; }
+    .login-card { max-width: 420px; margin: 34px auto; }
+    label { display: block; font-weight: 700; font-size: 0.84rem; margin: 9px 0 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.94rem; background: #fff; color: var(--text); }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: #fff; border: none; padding: 10px 15px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: none; }
     .btn-block { width: 100%; }
     .btn-accent { background: var(--accent); }
@@ -40,34 +41,59 @@
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); }
-    .kpi-val { font-size: 1.32rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .kpi-label { font-size: 0.77rem; color: var(--muted); }
+    .kpi-val { font-size: 1.3rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
     .kpi-val.danger { color: var(--danger); }
     .kpi-val.ok { color: var(--accent); }
     .kpi-val.warn { color: var(--warn); }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
     .b-danger { background: #fee2e2; color: var(--danger); }
     .b-warn { background: #fef3c7; color: #92400e; }
     .b-ok { background: #dcfce7; color: #166534; }
     .b-info { background: #e0f2fe; color: #075985; }
-    .alert { padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 10px; line-height: 1.5; }
+    .alert { padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; margin-bottom: 10px; line-height: 1.5; }
     .a-info { background: #e0f2fe; color: #075985; }
     .a-danger { background: #fee2e2; color: var(--danger); }
     .a-ok { background: #dcfce7; color: #166534; }
     .a-warn { background: #fef3c7; color: #92400e; }
-    .item-row { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
+    .item-row { border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 9px; background: #fafafa; }
     .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* WHATSAPP-STYLE CHAT UI */
+    .chat-contacts { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .chat-pill {
+      white-space: nowrap; padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--text); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .chat-pill.active { background: var(--wa-green); color: #fff; border-color: var(--wa-green); }
+    .chat-box {
+      background: var(--wa-bg); border-radius: 14px; border: 1px solid #d6d3cd;
+      height: 54vh; min-height: 300px; overflow-y: auto; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .bubble {
+      max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 0.9rem; line-height: 1.45;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08); word-wrap: break-word;
+    }
+    .bubble.me { align-self: flex-start; background: var(--wa-bubble-me); border-top-right-radius: 2px; }
+    .bubble.other { align-self: flex-end; background: #ffffff; border-top-left-radius: 2px; }
+    .bubble-sender { font-size: 0.72rem; font-weight: 800; color: var(--wa-green); margin-bottom: 3px; }
+    .bubble-meta { font-size: 0.68rem; color: #64748b; margin-top: 4px; text-align: left; }
+    .chat-input-bar { display: flex; gap: 8px; margin-top: 10px; }
+    .chat-input-bar input { flex: 1; border-radius: 999px; padding: 11px 16px; }
+    .chat-input-bar button { border-radius: 999px; background: var(--wa-green); padding: 10px 18px; }
+
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: #fff; border-top: 1px solid var(--border); display: flex; overflow-x: auto; padding: 6px 4px; gap: 4px; box-shadow: 0 -2px 10px rgba(0,0,0,0.06); }
-    .bottom-nav button { flex: 1; min-width: 70px; border: none; background: transparent; color: var(--muted); padding: 8px 5px; border-radius: 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .bottom-nav button { flex: 1; min-width: 68px; border: none; background: transparent; color: var(--muted); padding: 8px 4px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; position: relative; }
     .bottom-nav button.active { background: #e0f2fe; color: var(--primary); }
-    @media print { .no-print { display: none !important; } body { padding-bottom: 0; } }
+    .nav-dot { background: var(--danger); color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 0.68rem; margin-right: 3px; }
   </style>
 <script>window.NABD_CONTROL_URL="https://abwwd2862-eng.github.io/Omar/updates.json";window.NABD_USERS_URL="https://abwwd2862-eng.github.io/Omar/users_registry.json";window.NABD_OWNER_EMAIL="";</script></head>
 <body>
-  <div class="topbar no-print">
+  <div class="topbar">
     <div>
       <h1>NABDH CASH — صيدلية نبض</h1>
-      <small id="topSub">نظام صناديق ومحاسبة صيدلية نبض (الريال اليمني YER)</small>
+      <small id="topSub">مزامنة فورية + مراسلة داخلية</small>
     </div>
     <div id="topActions" class="hidden" style="display:flex;gap:6px;">
       <button class="icon-btn" onclick="openTab('notifications')">🔔 <span id="unreadBadge">0</span></button>
@@ -78,43 +104,43 @@
   <!-- LOGIN -->
   <div id="loginView" class="container">
     <div class="card login-card">
-      <h3 style="text-align:center;font-size:1.2rem;">تسجيل الدخول — NABDH CASH</h3>
-      <div class="alert a-ok" style="text-align:center;">
-        متصل مباشرة بسحابة صيدلية نبض — مزامنة فورية بين جميع الهواتف
-      </div>
+      <h3 style="text-align:center;font-size:1.18rem;">تسجيل الدخول — NABDH CASH</h3>
+      <div class="alert a-ok" style="text-align:center;">متصل بسحابة صيدلية نبض — إرسال واستلام فوري + دردشة داخلية</div>
       <div id="loginErr" class="alert a-danger hidden"></div>
-
       <label>رقم الهاتف</label>
-      <input id="loginPhone" type="tel" inputmode="numeric" placeholder="مثال: 770439440" />
+      <input id="loginPhone" type="tel" inputmode="numeric" placeholder="770439440" />
       <label>كلمة المرور</label>
       <input id="loginPass" type="password" placeholder="أدخل كلمة المرور" />
       <button class="btn btn-block" style="margin-top:16px;" onclick="doLogin()">تسجيل الدخول</button>
-
-      <details style="margin-top:14px;">
-        <summary style="cursor:pointer;font-size:0.8rem;color:var(--muted);">إعدادات الخادم السحابي (مضبوطة تلقائياً)</summary>
-        <label>Supabase Project URL</label>
-        <input id="sbUrl" type="url" dir="ltr" />
-        <label>Supabase Publishable Key</label>
-        <input id="sbKey" type="password" dir="ltr" />
-        <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="testSupabase()">فحص الاتصال</button>
-        <small id="sbStatus" style="display:block;margin-top:4px;color:var(--muted);"></small>
-      </details>
     </div>
   </div>
 
   <!-- MAIN APP -->
   <div id="appView" class="container hidden">
-    <div id="offlineBanner" class="alert a-warn hidden flex-between">
-      <span id="offlineText">عمليات محفوظة بانتظار المزامنة</span>
-      <button class="btn btn-warn btn-sm" onclick="syncOfflineQueue()">مزامنة الآن</button>
-    </div>
+    <div id="globalErr" class="alert a-danger hidden"></div>
+
+    <!-- WHATSAPP-STYLE CHAT -->
+    <section id="tab-chat" class="tab-panel hidden">
+      <div class="card" style="padding:12px;">
+        <div class="flex-between" style="margin-bottom:8px;">
+          <h3 style="margin:0;color:var(--wa-green);">💬 مراسلة صيدلية نبض (مباشر)</h3>
+          <small id="chatSyncStatus" style="color:var(--accent);font-weight:700;">● متصل</small>
+        </div>
+        <div id="chatContacts" class="chat-contacts"></div>
+        <div id="chatBox" class="chat-box"></div>
+        <div class="chat-input-bar">
+          <input id="chatInput" type="text" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter') sendChatMsg()" />
+          <button class="btn" onclick="sendChatMsg()">إرسال</button>
+        </div>
+      </div>
+    </section>
 
     <!-- DASHBOARD -->
     <section id="tab-dashboard" class="tab-panel hidden">
       <div class="kpi-grid" id="kpiGrid"></div>
       <div class="card">
         <div class="flex-between">
-          <h3>أحدث عمليات الإقفال</h3>
+          <h3>أحدث عمليات الإقفال (تحديث تلقائي)</h3>
           <button class="btn btn-outline btn-sm" onclick="loadDashboard()">تحديث</button>
         </div>
         <div id="allClosingsList" style="margin-top:10px;"></div>
@@ -124,7 +150,7 @@
     <!-- WORKER -->
     <section id="tab-worker" class="tab-panel hidden">
       <div class="card">
-        <h3>إقفال صندوقك المخصص (ريال يمني - أعداد صحيحة)</h3>
+        <h3>إقفال صندوقك المخصص (ريال يمني)</h3>
         <div id="workerMsg" class="alert a-ok hidden"></div>
         <label>الصندوق المخصص لك</label><select id="wBox"></select>
         <label>الرصيد الافتتاحي المعتمد (ريال)</label><input id="wOpen" type="number" inputmode="numeric" step="1" min="0" value="0" />
@@ -141,14 +167,12 @@
 
     <!-- ACCOUNTANT BLIND COUNT -->
     <section id="tab-accountant" class="tab-panel hidden">
-      <div class="alert a-info">
-        <strong>العد السري محمي داخل قاعدة البيانات:</strong> لا يظهر المبلغ المعلن من العامل قبل تثبيت العد الفعلي.
-      </div>
+      <div class="alert a-info"><strong>العد السري محمي على الخادم:</strong> المبلغ المعلن لا يظهر أبداً قبل تثبيت العد الفعلي.</div>
       <div class="card hidden" id="lockCard">
         <h3>تثبيت العد الفعلي — عملية #<span id="lockId"></span></h3>
         <label>المبلغ المعدود فعلياً (ريال يمني)</label>
         <input id="aCounted" type="number" inputmode="numeric" step="1" min="0" />
-        <label>سبب التأخير (في حال وجود تأخير)</label>
+        <label>سبب التأخير (اختياري)</label>
         <input id="aDelayReason" type="text" />
         <label>ملاحظات المحاسب</label>
         <input id="aNotes" type="text" />
@@ -164,10 +188,6 @@
           <button class="btn btn-outline btn-sm" onclick="loadAccountant()">تحديث</button>
         </div>
         <div id="pendingBlindList" style="margin-top:10px;"></div>
-      </div>
-      <div class="card">
-        <h3>المبررات</h3>
-        <div id="justList"></div>
       </div>
     </section>
 
@@ -217,21 +237,6 @@
       </div>
     </section>
 
-    <!-- REPORTS & NABDH AI -->
-    <section id="tab-reports" class="tab-panel hidden">
-      <div class="card no-print">
-        <h3>التقارير والتصدير</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-accent" onclick="exportCSV()">تصدير Excel (CSV)</button>
-          <button class="btn btn-outline" onclick="window.print()">طباعة / حفظ PDF</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>تقرير NABDH AI الذكي (غير عقابي)</h3>
-        <div id="aiBox">جاري التحليل...</div>
-      </div>
-    </section>
-
     <!-- NOTIFICATIONS -->
     <section id="tab-notifications" class="tab-panel hidden">
       <div class="card">
@@ -242,68 +247,41 @@
         <div id="notifList" style="margin-top:10px;"></div>
       </div>
     </section>
-
-    <!-- AUDIT -->
-    <section id="tab-audit" class="tab-panel hidden">
-      <div class="card">
-        <h3>سجل التدقيق غير القابل للحذف</h3>
-        <div id="auditList"></div>
-      </div>
-    </section>
   </div>
 
-  <nav id="bottomNav" class="bottom-nav hidden no-print"></nav>
+  <nav id="bottomNav" class="bottom-nav hidden"></nav>
 
   <script>
-    const DEFAULT_SB_URL = "https://zjseavpzlziiqhoamphk.supabase.co";
-    const DEFAULT_SB_KEY = "sb_publishable_s944ZJ_HkSB2QSHWmgLXSQ_0T1cKC-F";
-    const MANAGER_PHONE = "770439440";
+    const SB_URL = "https://zjseavpzlziiqhoamphk.supabase.co";
+    const SB_KEY = "sb_publishable_s944ZJ_HkSB2QSHWmgLXSQ_0T1cKC-F";
 
-    let SB_URL = (localStorage.getItem("nabdh_sb_url") || DEFAULT_SB_URL).replace(/\/+$/, "");
-    let SB_KEY = localStorage.getItem("nabdh_sb_key") || DEFAULT_SB_KEY;
     let USER = JSON.parse(localStorage.getItem("nabdh_sb_user") || "null");
-    let LAST_CLOSINGS = [];
+    let ALL_USERS = [];
+    let CURRENT_TAB = "";
+    let ACTIVE_CHAT_PEER = null; // null = Group Chat, otherwise user.id
+    let LAST_MSG_ID = 0;
+    let POLL_TIMER = null;
 
-    document.getElementById("sbUrl").value = SB_URL;
-    document.getElementById("sbKey").value = SB_KEY;
+    function showGlobalErr(msg) {
+      const el = document.getElementById("globalErr");
+      if (!msg) { el.classList.add("hidden"); return; }
+      el.textContent = "⚠️ " + msg;
+      el.classList.remove("hidden");
+    }
 
     async function sbFetch(path, opts = {}) {
-      SB_URL = (document.getElementById("sbUrl").value || SB_URL || DEFAULT_SB_URL).trim().replace(/\/+$/, "");
-      SB_KEY = (document.getElementById("sbKey").value || SB_KEY || DEFAULT_SB_KEY).trim();
-      localStorage.setItem("nabdh_sb_url", SB_URL);
-      localStorage.setItem("nabdh_sb_key", SB_KEY);
-
-      const baseHeaders = {
-        "apikey": SB_KEY,
-        "Content-Type": "application/json",
-        "Prefer": "return=representation"
-      };
-      // Only attach Bearer header for legacy JWT keys (eyJ...); publishable keys use apikey header directly
-      if (SB_KEY.startsWith("eyJ")) {
-        baseHeaders["Authorization"] = "Bearer " + SB_KEY;
-      }
-
       const res = await fetch(SB_URL + "/rest/v1/" + path, Object.assign({}, opts, {
-        headers: Object.assign(baseHeaders, opts.headers || {})
+        headers: Object.assign({
+          "apikey": SB_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=representation"
+        }, opts.headers || {})
       }));
       const txt = await res.text();
       let data = null;
       try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
-      if (!res.ok) throw new Error((data && (data.message || data.hint)) || `HTTP ${res.status}`);
+      if (!res.ok) throw new Error((data && (data.message || data.hint || data.details)) || `HTTP ${res.status}`);
       return data;
-    }
-
-    async function testSupabase() {
-      const st = document.getElementById("sbStatus");
-      st.textContent = "جاري الفحص...";
-      try {
-        await sbFetch("nabdh_cashboxes?select=id&limit=1");
-        st.textContent = "✅ متصل بنجاح بقاعدة بيانات صيدلية نبض!";
-        st.style.color = "#166534";
-      } catch (e) {
-        st.textContent = "❌ فشل الاتصال: " + e.message;
-        st.style.color = "#c1121f";
-      }
     }
 
     async function doLogin() {
@@ -328,12 +306,13 @@
     }
 
     function logout() {
+      if (POLL_TIMER) clearInterval(POLL_TIMER);
       localStorage.removeItem("nabdh_sb_user");
       USER = null;
       location.reload();
     }
 
-    function initApp() {
+    async function initApp() {
       if (!USER) return;
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
@@ -343,21 +322,41 @@
 
       const tabs = [];
       if (USER.role === "MANAGER") {
-        tabs.push(["dashboard", "الرئيسية"], ["accountant", "العد"], ["admin", "الإدارة"], ["shortages", "النواقص"], ["reports", "التقارير"], ["audit", "التدقيق"]);
+        tabs.push(["dashboard", "الرئيسية"], ["chat", "💬 الدردشة"], ["accountant", "العد"], ["admin", "الإدارة"], ["shortages", "النواقص"]);
       } else if (USER.role === "ACCOUNTANT") {
-        tabs.push(["accountant", "العد السري"], ["shortages", "النواقص"], ["reports", "التقارير"]);
+        tabs.push(["accountant", "العد السري"], ["chat", "💬 الدردشة"], ["shortages", "النواقص"]);
       } else {
-        tabs.push(["worker", "صندوقي"], ["shortages", "النواقص"]);
+        tabs.push(["worker", "صندوقي"], ["chat", "💬 الدردشة"], ["shortages", "النواقص"]);
       }
+
       document.getElementById("bottomNav").innerHTML = tabs.map(([id, lbl]) =>
-        `<button id="nav-${id}" onclick="openTab('${id}')">${lbl}</button>`
+        `<button id="nav-${id}" onclick="openTab('${id}')">${lbl}${id === 'chat' ? '<span id="chatUnreadDot" class="nav-dot hidden">0</span>' : ''}</button>`
       ).join("");
-      updateOfflineBanner();
+
+      try {
+        ALL_USERS = await sbFetch("nabdh_users?select=id,full_name,phone,role,is_active&order=id.asc");
+      } catch {}
+
       openTab(tabs[0][0]);
       loadNotifs();
+
+      // LIVE AUTO-SYNC EVERY 3.5 SECONDS (Send & Receive automatically!)
+      if (POLL_TIMER) clearInterval(POLL_TIMER);
+      POLL_TIMER = setInterval(async () => {
+        if (!USER) return;
+        try {
+          await loadNotifs();
+          if (CURRENT_TAB === "chat") await loadChatMessages(true);
+          else await checkUnreadChatCount();
+          if (CURRENT_TAB === "accountant") await loadAccountant();
+          if (CURRENT_TAB === "dashboard") await loadDashboard();
+        } catch {}
+      }, 3500);
     }
 
     function openTab(id) {
+      CURRENT_TAB = id;
+      showGlobalErr("");
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
       document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
       document.getElementById("tab-" + id)?.classList.remove("hidden");
@@ -367,131 +366,197 @@
       if (id === "accountant") loadAccountant();
       if (id === "admin") loadAdmin();
       if (id === "shortages") loadShortages();
-      if (id === "reports") loadReports();
       if (id === "notifications") loadNotifs();
-      if (id === "audit") loadAudit();
+      if (id === "chat") openChatTab();
     }
 
-    function updateOfflineBanner() {
-      const q = JSON.parse(localStorage.getItem("nabdh_sb_offline_q") || "[]");
-      const b = document.getElementById("offlineBanner");
-      if (q.length) {
-        document.getElementById("offlineText").textContent = `يوجد ${q.length} إقفال محفوظ محلياً بانتظار المزامنة`;
-        b.classList.remove("hidden");
-      } else b.classList.add("hidden");
-    }
-
-    async function syncOfflineQueue() {
-      const q = JSON.parse(localStorage.getItem("nabdh_sb_offline_q") || "[]");
-      if (!q.length) return;
-      const rem = [];
-      for (const item of q) {
-        try { await sbFetch("nabdh_closings", { method: "POST", body: JSON.stringify(item) }); }
-        catch { rem.push(item); }
+    // ==================== WHATSAPP-STYLE CHAT ====================
+    async function openChatTab() {
+      try {
+        ALL_USERS = await sbFetch("nabdh_users?select=id,full_name,phone,role,is_active&order=id.asc");
+        renderChatContacts();
+        await loadChatMessages(false);
+      } catch (e) {
+        showGlobalErr("تأكد من تشغيل كود SQL الخاص بجدول المراسلة (nabdh_messages) في Supabase: " + e.message);
       }
-      localStorage.setItem("nabdh_sb_offline_q", JSON.stringify(rem));
-      updateOfflineBanner();
     }
 
+    function renderChatContacts() {
+      const others = ALL_USERS.filter(u => u.id !== USER.id && u.is_active);
+      const pills = [
+        `<button class="chat-pill ${ACTIVE_CHAT_PEER === null ? 'active' : ''}" onclick="selectChatPeer(null)">👥 مجموعة الصيدلية</button>`,
+        ...others.map(u => `<button class="chat-pill ${ACTIVE_CHAT_PEER === u.id ? 'active' : ''}" onclick="selectChatPeer(${u.id})">👤 ${u.full_name} (${u.role === 'MANAGER' ? 'مدير' : u.role === 'ACCOUNTANT' ? 'محاسب' : 'عامل'})</button>`)
+      ];
+      document.getElementById("chatContacts").innerHTML = pills.join("");
+    }
+
+    function selectChatPeer(peerId) {
+      ACTIVE_CHAT_PEER = peerId;
+      renderChatContacts();
+      loadChatMessages(false);
+    }
+
+    async function loadChatMessages(silent) {
+      let query;
+      if (ACTIVE_CHAT_PEER === null) {
+        query = "nabdh_messages?receiver_id=is.null&order=created_at.asc&limit=100";
+      } else {
+        query = `nabdh_messages?or=(and(sender_id.eq.${USER.id},receiver_id.eq.${ACTIVE_CHAT_PEER}),and(sender_id.eq.${ACTIVE_CHAT_PEER},receiver_id.eq.${USER.id}))&order=created_at.asc&limit=100`;
+      }
+      const msgs = await sbFetch(query);
+      const box = document.getElementById("chatBox");
+      const wasAtBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+
+      const newestId = msgs.length ? msgs[msgs.length - 1].id : 0;
+      if (silent && newestId > LAST_MSG_ID && msgs[msgs.length - 1].sender_id !== USER.id) {
+        if (navigator.vibrate) navigator.vibrate(120);
+      }
+      LAST_MSG_ID = Math.max(LAST_MSG_ID, newestId);
+
+      // Mark direct messages from this peer as read
+      if (ACTIVE_CHAT_PEER !== null && msgs.some(m => m.receiver_id === USER.id && !m.is_read)) {
+        sbFetch(`nabdh_messages?sender_id=eq.${ACTIVE_CHAT_PEER}&receiver_id=eq.${USER.id}&is_read=eq.false`, {
+          method: "PATCH", body: JSON.stringify({ is_read: true })
+        }).catch(() => {});
+      }
+
+      box.innerHTML = msgs.map(m => {
+        const isMe = m.sender_id === USER.id;
+        const sender = ALL_USERS.find(u => u.id === m.sender_id);
+        const timeStr = (m.created_at || "").slice(11, 16);
+        return `<div class="bubble ${isMe ? 'me' : 'other'}">
+          ${!isMe ? `<div class="bubble-sender">${sender ? sender.full_name : 'موظف #' + m.sender_id}</div>` : ''}
+          <div>${escapeHtml(m.body)}</div>
+          <div class="bubble-meta">${timeStr} ${isMe ? (m.is_read ? '✓✓' : '✓') : ''}</div>
+        </div>`;
+      }).join("") || '<div style="text-align:center;color:#64748b;margin-top:40px;">لا توجد رسائل بعد — ابدأ المحادثة الآن!</div>';
+
+      if (!silent || wasAtBottom) box.scrollTop = box.scrollHeight;
+      checkUnreadChatCount();
+    }
+
+    async function sendChatMsg() {
+      const inp = document.getElementById("chatInput");
+      const body = inp.value.trim();
+      if (!body) return;
+      inp.value = "";
+      try {
+        await sbFetch("nabdh_messages", {
+          method: "POST",
+          body: JSON.stringify({ sender_id: USER.id, receiver_id: ACTIVE_CHAT_PEER, body })
+        });
+        await loadChatMessages(false);
+      } catch (e) {
+        inp.value = body;
+        showGlobalErr("فشل إرسال الرسالة: " + e.message);
+      }
+    }
+
+    async function checkUnreadChatCount() {
+      try {
+        const unread = await sbFetch(`nabdh_messages?receiver_id=eq.${USER.id}&is_read=eq.false&select=id`);
+        const dot = document.getElementById("chatUnreadDot");
+        if (!dot) return;
+        if (unread.length > 0) {
+          dot.textContent = unread.length;
+          dot.classList.remove("hidden");
+        } else {
+          dot.classList.add("hidden");
+        }
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    // ==================== CASHBOXES & CLOSINGS ====================
     async function loadDashboard() {
       const [closings, users, boxes] = await Promise.all([
-        sbFetch("nabdh_closings?select=*&order=submitted_at.desc&limit=100"),
+        sbFetch("nabdh_closings?select=*&order=submitted_at.desc&limit=80"),
         sbFetch("nabdh_users?select=id,full_name,phone,role,is_active"),
         sbFetch("nabdh_cashboxes?select=id,box_number,name")
       ]);
-      LAST_CLOSINGS = closings;
+      ALL_USERS = users;
       const pending = closings.filter(c => c.status !== "COUNTED");
       const shortages = closings.filter(c => c.result_type === "SHORTAGE");
       const surpluses = closings.filter(c => c.result_type === "SURPLUS");
-      const balanced = closings.filter(c => c.result_type === "BALANCED");
       const sumShort = shortages.reduce((a, c) => a + Number(c.difference_amount || 0), 0);
       const sumSurp = surpluses.reduce((a, c) => a + Math.abs(Number(c.difference_amount || 0)), 0);
 
-      const cards = [
+      document.getElementById("kpiGrid").innerHTML = [
         ["الموظفون", users.filter(u => u.is_active).length, ""],
         ["الصناديق", boxes.length, ""],
         ["تصفية معلقة", pending.length, "warn"],
         ["إجمالي العجز", sumShort.toLocaleString() + " ر.ي", "danger"],
         ["إجمالي الزيادة", sumSurp.toLocaleString() + " ر.ي", "ok"],
-        ["صناديق متساوية", balanced.length, "ok"]
-      ];
-      document.getElementById("kpiGrid").innerHTML = cards.map(([l, v, c]) =>
-        `<div class="kpi"><div class="kpi-label">${l}</div><div class="kpi-val ${c}">${v}</div></div>`
-      ).join("");
+        ["إجمالي العمليات", closings.length, ""]
+      ].map(([l, v, c]) => `<div class="kpi"><div class="kpi-label">${l}</div><div class="kpi-val ${c}">${v}</div></div>`).join("");
 
       document.getElementById("allClosingsList").innerHTML = closings.map(c => {
         const box = boxes.find(b => b.id === c.cashbox_id);
         const w = users.find(u => u.id === c.worker_id);
-        const waMsg = encodeURIComponent(`NABDH CASH | عملية #${c.id} | ${box?.box_number || ""} | ${w?.full_name || ""} | النتيجة: ${c.result_type || "معلقة"} | الفرق: ${c.difference_amount ?? 0} ريال`);
         return `<div class="item-row">
           <div class="flex-between">
             <strong>#${c.id} — ${box?.box_number || ""} (${w?.full_name || ""})</strong>
             <span class="badge ${c.result_type === 'SHORTAGE' ? 'b-danger' : c.result_type === 'SURPLUS' ? 'b-warn' : 'b-ok'}">${c.result_type || "بانتظار العد"}</span>
           </div>
-          <div style="font-size:0.84rem;color:var(--muted);margin:5px 0;">المعلن: ${Number(c.declared_cash_amount).toLocaleString()} | المعدود: ${c.counted_cash_amount != null ? Number(c.counted_cash_amount).toLocaleString() : "-"} | الفرق: ${c.difference_amount != null ? Number(c.difference_amount).toLocaleString() + " ر.ي" : "-"}</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <a class="btn btn-accent btn-sm" href="https://wa.me/967${MANAGER_PHONE}?text=${waMsg}" target="_blank">واتساب</a>
-            <a class="btn btn-outline btn-sm" href="sms:${MANAGER_PHONE}?body=${waMsg}">SMS</a>
-          </div>
+          <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">المعلن: ${Number(c.declared_cash_amount).toLocaleString()} | المعدود: ${c.counted_cash_amount != null ? Number(c.counted_cash_amount).toLocaleString() : "-"} | الفرق: ${c.difference_amount != null ? Number(c.difference_amount).toLocaleString() + " ر.ي" : "-"}</div>
         </div>`;
-      }).join("") || "<p>لا توجد عمليات بعد. أنشئ عاملاً وصندوقاً من تبويب الإدارة للبدء.</p>";
+      }).join("") || "<p>لا توجد عمليات بعد.</p>";
     }
 
     async function loadWorker() {
-      await syncOfflineQueue();
       const boxes = await sbFetch(`nabdh_cashboxes?assigned_worker_id=eq.${USER.id}&is_active=eq.true`);
-      document.getElementById("wBox").innerHTML = boxes.map(b => `<option value="${b.id}">${b.box_number} - ${b.name}</option>`).join("") || '<option value="">لا يوجد صندوق مخصص لك</option>';
+      document.getElementById("wBox").innerHTML = boxes.map(b => `<option value="${b.id}">${b.box_number} - ${b.name}</option>`).join("") || '<option value="">لم يخصص لك المدير صندوقاً بعد</option>';
       const mine = await sbFetch(`nabdh_closings?worker_id=eq.${USER.id}&order=submitted_at.desc&limit=20`);
       document.getElementById("workerHistory").innerHTML = mine.map(c => `
         <div class="item-row">
-          <div class="flex-between"><strong>عملية #${c.id}</strong><span class="badge ${c.result_type === 'SHORTAGE' ? 'b-danger' : 'b-info'}">${c.result_type || c.status}</span></div>
-          <div style="font-size:0.84rem;margin:4px 0;">المعلن: ${Number(c.declared_cash_amount).toLocaleString()} | المعدود: ${c.counted_cash_amount != null ? Number(c.counted_cash_amount).toLocaleString() : "بانتظار المحاسب"} | الفرق: ${c.difference_amount != null ? Number(c.difference_amount).toLocaleString() + " ر.ي" : "-"}</div>
-          ${(c.result_type === "SHORTAGE" || c.result_type === "SURPLUS") ? `<button class="btn btn-warn btn-sm" onclick="submitJust(${c.id}, '${c.result_type}')">تقديم مبرر</button>` : ""}
+          <div class="flex-between"><strong>عملية #${c.id}</strong><span class="badge b-info">${c.result_type || c.status}</span></div>
+          <div style="font-size:0.84rem;">المعلن: ${Number(c.declared_cash_amount).toLocaleString()} | المعدود: ${c.counted_cash_amount != null ? Number(c.counted_cash_amount).toLocaleString() : "بانتظار المحاسب"}</div>
         </div>`).join("") || "<p>لا توجد عمليات سابقة</p>";
     }
 
     async function submitClosing() {
       const cashbox_id = parseInt(document.getElementById("wBox").value, 10);
-      const opening_balance = parseInt(document.getElementById("wOpen").value, 10);
+      const opening_balance = parseInt(document.getElementById("wOpen").value || "0", 10);
       const declared_cash_amount = parseInt(document.getElementById("wDecl").value, 10);
       const total_expenses = parseInt(document.getElementById("wExp").value || "0", 10);
       const worker_notes = document.getElementById("wNotes").value.trim();
-      if (!cashbox_id || isNaN(declared_cash_amount)) return alert("تأكد من الصندوق والمبلغ الصحيح");
+      if (!cashbox_id) return alert("لا يوجد صندوق مخصص لك — اطلب من المدير تخصيص صندوق لحسابك أولاً.");
+      if (isNaN(declared_cash_amount) || declared_cash_amount < 0) return alert("أدخل المبلغ النقدي الموجود بالريال اليمني (عدد صحيح).");
 
-      const payload = {
-        client_submission_id: "sb-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
-        cashbox_id, worker_id: USER.id, opening_balance, declared_cash_amount, total_expenses, worker_notes
-      };
       const msg = document.getElementById("workerMsg");
       try {
-        const res = await sbFetch("nabdh_closings", { method: "POST", body: JSON.stringify(payload) });
-        msg.textContent = `✅ تم إرسال إقفال الوردية #${res[0].id} ومزامنته مع المحاسب والمدير!`;
+        const res = await sbFetch("nabdh_closings", {
+          method: "POST",
+          body: JSON.stringify({
+            client_submission_id: "sb-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+            cashbox_id, worker_id: USER.id, opening_balance, declared_cash_amount, total_expenses, worker_notes
+          })
+        });
+        const cid = res[0].id;
+        // Immediately notify worker, accountants, and managers
+        const targets = ALL_USERS.filter(u => u.is_active && (u.role === "ACCOUNTANT" || u.role === "MANAGER"));
+        await sbFetch("nabdh_notifications", {
+          method: "POST",
+          body: JSON.stringify([
+            { dedupe_key: `sub:${cid}:w:${USER.id}`, recipient_id: USER.id, channel_group: "OPERATIONS", title: `تم إرسال إقفال #${cid}`, body: "تم تسجيل إقفال ورديتك بنجاح وبانتظار عد المحاسب." },
+            ...targets.map(t => ({ dedupe_key: `sub:${cid}:t:${t.id}`, recipient_id: t.id, channel_group: "OPERATIONS", title: `إقفال جديد #${cid} بانتظار العد`, body: `أرسل العامل ${USER.full_name} إقفال صندوقه.` }))
+          ])
+        }).catch(() => {});
+
+        msg.textContent = `✅ تم إرسال إقفال الوردية #${cid} بنجاح وإشعار المحاسب والمدير!`;
         msg.className = "alert a-ok"; msg.classList.remove("hidden");
+        document.getElementById("wDecl").value = "";
         loadWorker();
       } catch (e) {
-        const q = JSON.parse(localStorage.getItem("nabdh_sb_offline_q") || "[]");
-        q.push(payload); localStorage.setItem("nabdh_sb_offline_q", JSON.stringify(q));
-        updateOfflineBanner();
-        msg.textContent = "⚠️ انقطع الإنترنت — تم حفظ العملية محلياً للمزامنة التلقائية.";
-        msg.className = "alert a-warn"; msg.classList.remove("hidden");
+        showGlobalErr("فشل إرسال الإقفال: " + e.message);
       }
     }
 
-    async function submitJust(closingId, type) {
-      const txt = prompt("اكتب المبرر بالتفصيل:");
-      if (!txt || txt.trim().length < 4) return;
-      await sbFetch("nabdh_justifications", {
-        method: "POST",
-        body: JSON.stringify({ closing_id: closingId, submitted_by: USER.id, variance_type: type, reason_text: txt.trim() })
-      });
-      alert("تم إرسال المبرر للمحاسب والمدير.");
-    }
-
     async function loadAccountant() {
-      const [rows, justs] = await Promise.all([
-        sbFetch("rpc/nabdh_get_pending_blind", { method: "POST", body: "{}" }),
-        sbFetch("nabdh_justifications?order=created_at.desc&limit=30")
-      ]);
+      const rows = await sbFetch("rpc/nabdh_get_pending_blind", { method: "POST", body: "{}" });
       document.getElementById("pendingBlindList").innerHTML = rows.map(r => `
         <div class="item-row">
           <div class="flex-between">
@@ -501,17 +566,6 @@
           <div style="font-size:0.84rem;color:var(--muted);margin:6px 0;">الافتتاحي: ${Number(r.opening_balance).toLocaleString()} | المصروفات: ${Number(r.total_expenses).toLocaleString()} | المعلن: 🔒 سري</div>
           <button class="btn btn-accent btn-block" onclick="openLock(${r.id})">إدخال العد السري وتثبيته</button>
         </div>`).join("") || "<p>لا توجد عمليات بانتظار العد حالياً</p>";
-
-      document.getElementById("justList").innerHTML = justs.map(j => `
-        <div class="item-row">
-          <div class="flex-between"><strong>مبرر #${j.id} (عملية #${j.closing_id} - ${j.variance_type})</strong><span class="badge b-warn">${j.status}</span></div>
-          <p style="margin:5px 0;font-size:0.86rem;">${j.reason_text}</p>
-          ${j.status === "PENDING" ? `
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-accent btn-sm" onclick="reviewJust(${j.id}, 'APPROVED')">قبول</button>
-              <button class="btn btn-danger btn-sm" onclick="reviewJust(${j.id}, 'REJECTED')">رفض</button>
-            </div>` : `<small style="color:var(--muted);">القرار: ${j.review_reason || "-"}</small>`}
-        </div>`).join("") || "<p>لا توجد مبررات</p>";
     }
 
     function openLock(id) {
@@ -524,32 +578,27 @@
       const id = parseInt(document.getElementById("lockId").textContent, 10);
       const counted = parseInt(document.getElementById("aCounted").value, 10);
       if (isNaN(counted) || counted < 0) return alert("أدخل مبلغاً صحيحاً بالريال اليمني");
-      const res = await sbFetch("rpc/nabdh_lock_count", {
-        method: "POST",
-        body: JSON.stringify({
-          p_closing_id: id, p_accountant_id: USER.id, p_counted_amount: counted,
-          p_delay_reason: document.getElementById("aDelayReason").value || null,
-          p_notes: document.getElementById("aNotes").value || null
-        })
-      });
-      const out = document.getElementById("lockOut");
-      out.innerHTML = `✅ تم تثبيت العد! المعلن: <b>${Number(res.declared_cash_amount).toLocaleString()}</b> | المعدود: <b>${Number(res.counted_cash_amount).toLocaleString()}</b> | الفرق: <b>${Number(res.difference_amount).toLocaleString()} ريال</b> (${res.result_type})`;
-      out.classList.remove("hidden");
-      loadAccountant();
-    }
-
-    async function reviewJust(id, decision) {
-      const reason = prompt("سبب القرار (ملاحظة: قبول المبرر لا يحذف العجز أو الزيادة المحاسبية):");
-      if (!reason) return;
-      await sbFetch(`nabdh_justifications?id=eq.${id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ status: decision, reviewed_by: USER.id, review_reason: reason })
-      });
-      loadAccountant();
+      try {
+        const res = await sbFetch("rpc/nabdh_lock_count", {
+          method: "POST",
+          body: JSON.stringify({
+            p_closing_id: id, p_accountant_id: USER.id, p_counted_amount: counted,
+            p_delay_reason: document.getElementById("aDelayReason").value || null,
+            p_notes: document.getElementById("aNotes").value || null
+          })
+        });
+        const out = document.getElementById("lockOut");
+        out.innerHTML = `✅ تم تثبيت العد! المعلن: <b>${Number(res.declared_cash_amount).toLocaleString()}</b> | المعدود: <b>${Number(res.counted_cash_amount).toLocaleString()}</b> | الفرق: <b>${Number(res.difference_amount).toLocaleString()} ريال</b> (${res.result_type})`;
+        out.classList.remove("hidden");
+        loadAccountant();
+      } catch (e) {
+        showGlobalErr("فشل تثبيت العد: " + e.message);
+      }
     }
 
     async function loadAdmin() {
       const users = await sbFetch("nabdh_users?select=id,full_name,phone,role,is_active&order=id.asc");
+      ALL_USERS = users;
       const workers = users.filter(u => u.role === "WORKER" && u.is_active);
       document.getElementById("bWorker").innerHTML = '<option value="">بدون تخصيص</option>' +
         workers.map(w => `<option value="${w.id}">${w.full_name} (${w.phone})</option>`).join("");
@@ -561,31 +610,35 @@
     }
 
     async function createUser() {
-      await sbFetch("rpc/nabdh_create_user", {
-        method: "POST",
-        body: JSON.stringify({
-          p_actor_id: USER.id,
-          p_full_name: document.getElementById("uName").value,
-          p_phone: document.getElementById("uPhone").value,
-          p_password: document.getElementById("uPass").value,
-          p_role: document.getElementById("uRole").value
-        })
-      });
-      alert("تم إنشاء المستخدم بنجاح!");
-      loadAdmin();
+      try {
+        await sbFetch("rpc/nabdh_create_user", {
+          method: "POST",
+          body: JSON.stringify({
+            p_actor_id: USER.id,
+            p_full_name: document.getElementById("uName").value,
+            p_phone: document.getElementById("uPhone").value,
+            p_password: document.getElementById("uPass").value,
+            p_role: document.getElementById("uRole").value
+          })
+        });
+        alert("تم إنشاء الحساب بنجاح!");
+        loadAdmin();
+      } catch (e) { showGlobalErr(e.message); }
     }
 
     async function createCashbox() {
-      const wid = document.getElementById("bWorker").value;
-      await sbFetch("nabdh_cashboxes", {
-        method: "POST",
-        body: JSON.stringify({
-          box_number: document.getElementById("bNum").value.trim(),
-          name: document.getElementById("bName").value.trim(),
-          assigned_worker_id: wid ? parseInt(wid, 10) : null
-        })
-      });
-      alert("تم إضافة الصندوق بنجاح!");
+      try {
+        const wid = document.getElementById("bWorker").value;
+        await sbFetch("nabdh_cashboxes", {
+          method: "POST",
+          body: JSON.stringify({
+            box_number: document.getElementById("bNum").value.trim(),
+            name: document.getElementById("bName").value.trim(),
+            assigned_worker_id: wid ? parseInt(wid, 10) : null
+          })
+        });
+        alert("تم إضافة الصندوق وتخصيصه بنجاح!");
+      } catch (e) { showGlobalErr(e.message); }
     }
 
     async function loadShortages() {
@@ -599,70 +652,38 @@
     }
 
     async function createShortage() {
-      await sbFetch("nabdh_shortages", {
-        method: "POST",
-        body: JSON.stringify({
-          reported_by: USER.id,
-          medicine_name: document.getElementById("sMed").value.trim(),
-          required_quantity: parseInt(document.getElementById("sReq").value, 10),
-          available_quantity: parseInt(document.getElementById("sAvail").value || "0", 10),
-          notes: document.getElementById("sNotes").value.trim()
-        })
-      });
-      alert("تم تسجيل النقص");
-      loadShortages();
-    }
-
-    async function loadReports() {
-      const closings = await sbFetch("nabdh_closings?select=*&order=submitted_at.desc&limit=200");
-      LAST_CLOSINGS = closings;
-      const shortages = closings.filter(c => c.result_type === "SHORTAGE");
-      const surpluses = closings.filter(c => c.result_type === "SURPLUS");
-      const sumShort = shortages.reduce((a, c) => a + Number(c.difference_amount || 0), 0);
-      const sumSurp = surpluses.reduce((a, c) => a + Math.abs(Number(c.difference_amount || 0)), 0);
-      document.getElementById("aiBox").innerHTML = `
-        <div class="alert a-info">هذا التقرير تحليلي وإرشادي فقط لدعم تحسين الإجراءات التشغيلية، ولا يصدر أي قرارات عقابية أو اتهامات بحق أي موظف.</div>
-        <p><strong>إجمالي العمليات:</strong> ${closings.length} | <strong>حالات العجز:</strong> ${shortages.length} (${sumShort.toLocaleString()} ريال) | <strong>حالات الزيادة:</strong> ${surpluses.length} (${sumSurp.toLocaleString()} ريال)</p>
-        <ul>
-          <li>${shortages.length > 0 ? "يُنصح بمراجعة توثيق المصروفات اليومية وسندات الصرف في الورديات التي شهدت فروقات." : "الأداء العام للصناديق متوازن ومستقر."}</li>
-        </ul>`;
-    }
-
-    function exportCSV() {
-      const rows = [["العملية", "الصندوق", "العامل", "المعلن", "المعدود", "الفرق", "النتيجة", "التاريخ"]];
-      LAST_CLOSINGS.forEach(c => rows.push([c.id, c.cashbox_id, c.worker_id, c.declared_cash_amount, c.counted_cash_amount ?? "", c.difference_amount ?? "", c.result_type || "معلق", c.submitted_at]));
-      const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-      a.download = `nabdh_cash_report_${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
+      try {
+        await sbFetch("nabdh_shortages", {
+          method: "POST",
+          body: JSON.stringify({
+            reported_by: USER.id,
+            medicine_name: document.getElementById("sMed").value.trim(),
+            required_quantity: parseInt(document.getElementById("sReq").value, 10),
+            available_quantity: parseInt(document.getElementById("sAvail").value || "0", 10),
+            notes: document.getElementById("sNotes").value.trim()
+          })
+        });
+        alert("تم تسجيل النقص");
+        loadShortages();
+      } catch (e) { showGlobalErr(e.message); }
     }
 
     async function loadNotifs() {
-      try {
-        const rows = await sbFetch(`nabdh_notifications?recipient_id=eq.${USER.id}&order=created_at.desc&limit=50`);
-        document.getElementById("unreadBadge").textContent = rows.filter(n => !n.is_read).length;
+      const rows = await sbFetch(`nabdh_notifications?recipient_id=eq.${USER.id}&order=created_at.desc&limit=50`);
+      document.getElementById("unreadBadge").textContent = rows.filter(n => !n.is_read).length;
+      if (CURRENT_TAB === "notifications") {
         document.getElementById("notifList").innerHTML = rows.map(n => `
           <div class="item-row" style="border-right:4px solid ${n.is_read ? '#cbd5e1' : 'var(--primary)'};">
             <strong>${n.title}</strong>
             <p style="margin:4px 0;font-size:0.86rem;">${n.body}</p>
             ${!n.is_read ? `<button class="btn btn-outline btn-sm" onclick="markRead(${n.id})">تحديد كمقروء</button>` : '<small style="color:var(--muted);">مقروء</small>'}
           </div>`).join("") || "<p>لا توجد إشعارات</p>";
-      } catch {}
+      }
     }
 
     async function markRead(id) {
       await sbFetch(`nabdh_notifications?id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ is_read: true }) });
       loadNotifs();
-    }
-
-    async function loadAudit() {
-      const rows = await sbFetch("nabdh_audit_logs?order=created_at.desc&limit=80");
-      document.getElementById("auditList").innerHTML = rows.map(a => `
-        <div class="item-row">
-          <div class="flex-between"><strong>${a.action}</strong><span class="badge b-info">${a.actor_role || "SYSTEM"}</span></div>
-          <div style="font-size:0.8rem;color:var(--muted);">${a.entity_type} #${a.entity_id || ""} | ${a.reason || ""} | ${a.created_at.slice(0,19).replace("T"," ")}</div>
-        </div>`).join("");
     }
 
     initApp();
