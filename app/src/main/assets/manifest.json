@@ -1,10 +1,10 @@
 {
-  "name": "NABDH CASH — صيدلية نبض",
-  "short_name": "NABDH CASH",
+  "name": "NABDH CASH PRO MAX — صيدلية نبض",
+  "short_name": "NABDH PRO MAX",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f4c5c",
-  "theme_color": "#0f4c5c",
-  "dir": "rtl",
-  "lang": "ar"
+  "background_color": "#0b3b49",
+  "theme_color": "#0b3b49",
+  "lang": "ar",
+  "dir": "rtl"
 }
