@@ -610,35 +610,57 @@
     }
 
     async function createUser() {
+      const fullName = document.getElementById("uName").value.trim();
+      const phone = document.getElementById("uPhone").value.trim();
+      const pass = document.getElementById("uPass").value;
+      const role = document.getElementById("uRole").value;
+      if (!fullName || !phone || !pass) {
+        alert("يرجى تعبئة الاسم الكامل ورقم الهاتف وكلمة المرور أولاً.");
+        return;
+      }
       try {
         await sbFetch("rpc/nabdh_create_user", {
           method: "POST",
           body: JSON.stringify({
             p_actor_id: USER.id,
-            p_full_name: document.getElementById("uName").value,
-            p_phone: document.getElementById("uPhone").value,
-            p_password: document.getElementById("uPass").value,
-            p_role: document.getElementById("uRole").value
+            p_full_name: fullName,
+            p_phone: phone,
+            p_password: pass,
+            p_role: role
           })
         });
-        alert("تم إنشاء الحساب بنجاح!");
-        loadAdmin();
-      } catch (e) { showGlobalErr(e.message); }
+        document.getElementById("uName").value = "";
+        document.getElementById("uPhone").value = "";
+        document.getElementById("uPass").value = "";
+        alert("✅ تم حفظ المستخدم بنجاح!");
+        await loadAdmin();
+      } catch (e) {
+        showGlobalErr(e.message);
+        alert("❌ تعذر حفظ المستخدم: " + e.message);
+      }
     }
 
     async function createCashbox() {
+      const bNum = document.getElementById("bNum").value.trim();
+      const bName = document.getElementById("bName").value.trim();
+      if (!bNum || !bName) { alert("يرجى إدخال رقم الصندوق واسمه أولاً."); return; }
       try {
         const wid = document.getElementById("bWorker").value;
         await sbFetch("nabdh_cashboxes", {
           method: "POST",
           body: JSON.stringify({
-            box_number: document.getElementById("bNum").value.trim(),
-            name: document.getElementById("bName").value.trim(),
+            box_number: bNum,
+            name: bName,
             assigned_worker_id: wid ? parseInt(wid, 10) : null
           })
         });
-        alert("تم إضافة الصندوق وتخصيصه بنجاح!");
-      } catch (e) { showGlobalErr(e.message); }
+        document.getElementById("bNum").value = "";
+        document.getElementById("bName").value = "";
+        alert("✅ تم إضافة الصندوق وتخصيصه بنجاح!");
+      } catch (e) {
+        showGlobalErr(e.message);
+        alert("❌ تعذر حفظ الصندوق: " + e.message);
+      }
     }
 
     async function loadShortages() {
