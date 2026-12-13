@@ -94,6 +94,13 @@
     .update-banner button { background: #fff; color: #065f46; border: none; border-radius: 8px; padding: 6px 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .toast-notif { position: fixed; top: 64px; left: 12px; right: 12px; max-width: 520px; margin: 0 auto; z-index: 200; background: #0f172a; color: #fff; padding: 12px 14px; border-radius: 14px; border-right: 5px solid #10b981; box-shadow: 0 10px 25px rgba(0,0,0,0.28); display: flex; align-items: center; justify-content: space-between; gap: 10px; animation: slideDown 0.25s ease; }
     @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .chat-photo-btn { background: #e2e8f0; color: #0f172a; border: none; border-radius: 10px; padding: 10px 12px; font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
+    .chat-img-preview { display: flex; align-items: center; gap: 10px; background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px; padding: 8px; margin-bottom: 8px; }
+    .chat-img-preview img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+    .chat-bubble-img { max-width: 100%; max-height: 240px; border-radius: 10px; display: block; margin: 4px 0; cursor: pointer; object-fit: cover; }
+    .img-viewer-bg { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+    .img-viewer-bg img { max-width: 96vw; max-height: 82vh; border-radius: 10px; }
   </style>
 <script>window.NABD_CONTROL_URL="https://abwwd2862-eng.github.io/Omar/updates.json";window.NABD_USERS_URL="https://abwwd2862-eng.github.io/Omar/users_registry.json";window.NABD_OWNER_EMAIL="";</script></head>
 <body>
@@ -146,9 +153,16 @@
         </div>
         <div id="chatContacts" class="chat-contacts"></div>
         <div id="chatBox" class="chat-box"></div>
+        <div id="chatImgPreview" class="chat-img-preview hidden">
+          <img id="chatImgThumb" src="" alt="معاينة" />
+          <div style="flex:1;font-size:0.82rem;color:var(--muted);">صورة جاهزة للإرسال (مضغوطة تلقائياً)</div>
+          <button class="btn btn-danger btn-sm" onclick="clearPendingChatImg()">إلغاء</button>
+        </div>
         <div class="chat-input-bar">
-          <input id="chatInput" type="text" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter') sendChatMsg()" />
-          <button class="btn" onclick="sendChatMsg()">إرسال</button>
+          <input id="chatPhotoInput" type="file" accept="image/*" class="hidden" onchange="onChatPhotoPicked(event)" />
+          <button class="chat-photo-btn" title="إرسال صورة" onclick="document.getElementById('chatPhotoInput').click()">📷</button>
+          <input id="chatInput" type="text" placeholder="اكتب رسالتك أو أضف تعليقاً..." onkeydown="if(event.key==='Enter') sendChatMsg()" />
+          <button class="btn" id="chatSendBtn" onclick="sendChatMsg()">إرسال</button>
         </div>
       </div>
     </section>
@@ -245,7 +259,7 @@
 
       <div class="card" style="border:1.5px solid #0d9488;">
         <h3>🚀 نشر تحديث جديد لجميع الجوالات (OTA)</h3>
-        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">الإصدار الحالي المثبت: <strong id="currentVerLabel">2.2.0</strong></div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">الإصدار الحالي المثبت: <strong id="currentVerLabel">2.3.0</strong></div>
         <label>رقم الإصدار الجديد</label>
         <input id="updVer" placeholder="مثال: 2.3.0" />
         <label>رابط ملف التحديث أو صفحة المصنع / GitHub Releases</label>
@@ -298,6 +312,15 @@
     </div>
   </div>
 
+  <!-- IMAGE VIEWER -->
+  <div id="imgViewerBg" class="img-viewer-bg hidden" onclick="this.classList.add('hidden')">
+    <img id="imgViewerSrc" src="" alt="صورة" onclick="event.stopPropagation()" />
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <a id="imgViewerDownload" download="nabdh_photo.jpg" class="btn btn-accent btn-sm" onclick="event.stopPropagation()">⬇️ حفظ الصورة</a>
+      <button class="btn btn-outline btn-sm" style="background:#fff;" onclick="document.getElementById('imgViewerBg').classList.add('hidden')">إغلاق</button>
+    </div>
+  </div>
+
   <nav id="bottomNav" class="bottom-nav hidden"></nav>
 
   <script>
@@ -309,9 +332,10 @@
     let ALL_BOXES = [];
     let CURRENT_TAB = "";
     let ACTIVE_CHAT_PEER = null;
-    const APP_VERSION = "2.2.0";
+    const APP_VERSION = "2.3.0";
     let LATEST_UPDATE_URL = "";
     let LAST_MSG_ID = 0;
+    let PENDING_CHAT_IMG = null;
     let LAST_GLOBAL_MSG_ID = 0;
     let LAST_NOTIF_ID = 0;
     let INIT_POLL_DONE = false;
@@ -514,7 +538,7 @@
             const sender = ALL_USERS.find(u => u.id === m.sender_id);
             const sName = sender ? sender.full_name : "موظف";
             const prefix = m.receiver_id === null ? "مجموعة الصيدلية" : sName;
-            firePhoneNotification(`💬 رسالة جديدة — ${prefix}`, `${sName}: ${m.body}`);
+            firePhoneNotification(`💬 رسالة جديدة — ${prefix}`, `${sName}: ${m.body || "📷 أرسل صورة"}`);
           }
           LAST_GLOBAL_MSG_ID = Math.max(LAST_GLOBAL_MSG_ID, m.id);
         }
@@ -640,7 +664,8 @@
         const timeStr = (m.created_at || "").slice(11, 16);
         return `<div class="bubble ${isMe ? 'me' : 'other'}">
           ${!isMe ? `<div class="bubble-sender">${escapeHtml(sender ? sender.full_name : 'موظف #' + m.sender_id)}</div>` : ''}
-          <div>${escapeHtml(m.body)}</div>
+          ${m.image_data ? `<img class="chat-bubble-img" src="${m.image_data}" alt="صورة" onclick="openImgViewer(this.src)" />` : ''}
+          ${m.body ? `<div>${escapeHtml(m.body)}</div>` : ''}
           <div class="bubble-meta">
             <span>${timeStr} ${isMe ? (m.is_read ? '✓✓' : '✓') : ''}</span>
             ${canDel ? `<button class="del-msg-btn" onclick="deleteChatMsg(${m.id})">حذف</button>` : ''}
@@ -652,15 +677,80 @@
       checkUnreadChatCount();
     }
 
+    function openImgViewer(src) {
+      document.getElementById("imgViewerSrc").src = src;
+      document.getElementById("imgViewerDownload").href = src;
+      document.getElementById("imgViewerBg").classList.remove("hidden");
+    }
+
+    function clearPendingChatImg() {
+      PENDING_CHAT_IMG = null;
+      const inp = document.getElementById("chatPhotoInput");
+      if (inp) inp.value = "";
+      document.getElementById("chatImgPreview")?.classList.add("hidden");
+    }
+
+    function compressImageToDataUrl(file, maxSide = 960, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("تعذر قراءة الصورة"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("ملف الصورة غير صالح"));
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+              else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function onChatPhotoPicked(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        PENDING_CHAT_IMG = await compressImageToDataUrl(file);
+        document.getElementById("chatImgThumb").src = PENDING_CHAT_IMG;
+        document.getElementById("chatImgPreview").classList.remove("hidden");
+      } catch (e) {
+        alert("❌ " + e.message);
+        clearPendingChatImg();
+      }
+    }
+
     async function sendChatMsg() {
       const inp = document.getElementById("chatInput");
+      const btn = document.getElementById("chatSendBtn");
       const body = inp.value.trim();
-      if (!body) return;
+      const imgData = PENDING_CHAT_IMG;
+      if (!body && !imgData) return;
       inp.value = "";
+      if (btn) { btn.disabled = true; btn.textContent = "جاري..."; }
       try {
-        await sbFetch("nabdh_messages", { method: "POST", body: JSON.stringify({ sender_id: USER.id, receiver_id: ACTIVE_CHAT_PEER, body }) });
+        const payload = { sender_id: USER.id, receiver_id: ACTIVE_CHAT_PEER, body: body || "" };
+        if (imgData) payload.image_data = imgData;
+        await sbFetch("nabdh_messages", { method: "POST", body: JSON.stringify(payload) });
+        clearPendingChatImg();
         await loadChatMessages(false);
-      } catch (e) { inp.value = body; alert("❌ " + e.message); }
+      } catch (e) {
+        inp.value = body;
+        if (String(e.message || "").includes("image_data")) {
+          alert("❌ شغّل سطر SQL لإضافة عمود image_data في جدول nabdh_messages أولاً.");
+        } else {
+          alert("❌ " + e.message);
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "إرسال"; }
+      }
     }
 
     async function deleteChatMsg(id) {
