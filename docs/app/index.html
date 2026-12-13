@@ -8,62 +8,35 @@
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --primary: #0f4c5c;
-      --primary-dark: #09323d;
-      --accent: #1b998b;
-      --danger: #c1121f;
-      --warn: #d97706;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --primary: #0f4c5c; --primary-dark: #09323d; --accent: #1b998b;
+      --danger: #c1121f; --warn: #d97706; --bg: #f1f5f9;
+      --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 82px; }
     .hidden { display: none !important; }
-
     .topbar {
       position: sticky; top: 0; z-index: 50;
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; padding: 13px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center;
       box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
     .topbar h1 { margin: 0; font-size: 1.05rem; font-weight: 800; }
     .topbar small { display: block; opacity: 0.88; font-size: 0.76rem; }
-    .icon-btn {
-      background: rgba(255,255,255,0.16); color: #fff; border: none;
-      padding: 8px 11px; border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
-    }
-
+    .icon-btn { background: rgba(255,255,255,0.16); color: #fff; border: none; padding: 8px 11px; border-radius: 10px; font-weight: 700; cursor: pointer; }
     .container { max-width: 960px; margin: 14px auto; padding: 0 12px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
     .card h3 { margin: 0 0 10px; color: var(--primary); font-size: 1rem; }
-
     .login-card { max-width: 420px; margin: 36px auto; }
     label { display: block; font-weight: 700; font-size: 0.85rem; margin: 10px 0 4px; color: #334155; }
-    input, select, textarea {
-      width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
-      font-size: 0.95rem; background: #fff; color: var(--text);
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      background: var(--primary); color: #fff; border: none; padding: 10px 15px;
-      border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: none;
-    }
+    input, select, textarea { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; background: #fff; color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: #fff; border: none; padding: 10px 15px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: none; }
     .btn-block { width: 100%; }
     .btn-accent { background: var(--accent); }
     .btn-danger { background: var(--danger); }
     .btn-warn { background: var(--warn); }
     .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
-
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
@@ -72,32 +45,20 @@
     .kpi-val.danger { color: var(--danger); }
     .kpi-val.ok { color: var(--accent); }
     .kpi-val.warn { color: var(--warn); }
-
     .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
     .b-danger { background: #fee2e2; color: var(--danger); }
     .b-warn { background: #fef3c7; color: #92400e; }
     .b-ok { background: #dcfce7; color: #166534; }
     .b-info { background: #e0f2fe; color: #075985; }
-
-    .alert { padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 10px; line-height: 1.55; }
+    .alert { padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 10px; line-height: 1.5; }
     .a-info { background: #e0f2fe; color: #075985; }
     .a-danger { background: #fee2e2; color: var(--danger); }
     .a-ok { background: #dcfce7; color: #166534; }
     .a-warn { background: #fef3c7; color: #92400e; }
-
     .item-row { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
     .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      background: #fff; border-top: 1px solid var(--border);
-      display: flex; overflow-x: auto; padding: 6px 4px; gap: 4px;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
-    }
-    .bottom-nav button {
-      flex: 1; min-width: 72px; border: none; background: transparent; color: var(--muted);
-      padding: 8px 6px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
-    }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: #fff; border-top: 1px solid var(--border); display: flex; overflow-x: auto; padding: 6px 4px; gap: 4px; box-shadow: 0 -2px 10px rgba(0,0,0,0.06); }
+    .bottom-nav button { flex: 1; min-width: 70px; border: none; background: transparent; color: var(--muted); padding: 8px 5px; border-radius: 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
     .bottom-nav button.active { background: #e0f2fe; color: var(--primary); }
     @media print { .no-print { display: none !important; } body { padding-bottom: 0; } }
   </style>
@@ -106,7 +67,7 @@
   <div class="topbar no-print">
     <div>
       <h1>NABDH CASH — صيدلية نبض</h1>
-      <small id="topSubtitle">نسخة مجانية مستقلة 100% بدون خادم (الريال اليمني YER)</small>
+      <small id="topSub">نظام صناديق ومحاسبة صيدلية نبض (الريال اليمني YER)</small>
     </div>
     <div id="topActions" class="hidden" style="display:flex;gap:6px;">
       <button class="icon-btn" onclick="openTab('notifications')">🔔 <span id="unreadBadge">0</span></button>
@@ -119,40 +80,44 @@
     <div class="card login-card">
       <h3 style="text-align:center;font-size:1.2rem;">تسجيل الدخول — NABDH CASH</h3>
       <div class="alert a-ok" style="text-align:center;">
-        يعمل مباشرة على جهازك مجاناً 100% بدون استضافة أو إنترنت
+        متصل مباشرة بسحابة صيدلية نبض — مزامنة فورية بين جميع الهواتف
       </div>
       <div id="loginErr" class="alert a-danger hidden"></div>
+
       <label>رقم الهاتف</label>
-      <input id="loginPhone" type="tel" inputmode="numeric" value="770439440" placeholder="770439440" />
+      <input id="loginPhone" type="tel" inputmode="numeric" placeholder="مثال: 770439440" />
       <label>كلمة المرور</label>
       <input id="loginPass" type="password" placeholder="أدخل كلمة المرور" />
-      <button class="btn btn-block" style="margin-top:16px;" onclick="doLogin()">دخول</button>
-      <p style="font-size:0.78rem;color:var(--muted);text-align:center;margin-top:12px;">
-        المدير الافتراضي: <code>770439440</code> | كلمة المرور: <code>Nabdh@770439440</code>
-      </p>
+      <button class="btn btn-block" style="margin-top:16px;" onclick="doLogin()">تسجيل الدخول</button>
+
+      <details style="margin-top:14px;">
+        <summary style="cursor:pointer;font-size:0.8rem;color:var(--muted);">إعدادات الخادم السحابي (مضبوطة تلقائياً)</summary>
+        <label>Supabase Project URL</label>
+        <input id="sbUrl" type="url" dir="ltr" />
+        <label>Supabase Publishable Key</label>
+        <input id="sbKey" type="password" dir="ltr" />
+        <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="testSupabase()">فحص الاتصال</button>
+        <small id="sbStatus" style="display:block;margin-top:4px;color:var(--muted);"></small>
+      </details>
     </div>
   </div>
 
   <!-- MAIN APP -->
   <div id="appView" class="container hidden">
-    <!-- DASHBOARD (MANAGER) -->
+    <div id="offlineBanner" class="alert a-warn hidden flex-between">
+      <span id="offlineText">عمليات محفوظة بانتظار المزامنة</span>
+      <button class="btn btn-warn btn-sm" onclick="syncOfflineQueue()">مزامنة الآن</button>
+    </div>
+
+    <!-- DASHBOARD -->
     <section id="tab-dashboard" class="tab-panel hidden">
       <div class="kpi-grid" id="kpiGrid"></div>
       <div class="card">
         <div class="flex-between">
-          <h3>النسخ الاحتياطي والاستعادة</h3>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-accent btn-sm" onclick="exportBackup()">حفظ نسخة احتياطية JSON</button>
-            <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">
-              استعادة نسخة
-              <input type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
-            </label>
-          </div>
+          <h3>أحدث عمليات الإقفال</h3>
+          <button class="btn btn-outline btn-sm" onclick="loadDashboard()">تحديث</button>
         </div>
-      </div>
-      <div class="card">
-        <h3>جميع عمليات الإقفال</h3>
-        <div id="allClosingsList"></div>
+        <div id="allClosingsList" style="margin-top:10px;"></div>
       </div>
     </section>
 
@@ -161,50 +126,48 @@
       <div class="card">
         <h3>إقفال صندوقك المخصص (ريال يمني - أعداد صحيحة)</h3>
         <div id="workerMsg" class="alert a-ok hidden"></div>
-        <label>الصندوق المخصص لك</label>
-        <select id="wBox"></select>
-        <label>الرصيد الافتتاحي المعتمد (ريال)</label>
-        <input id="wOpen" type="number" inputmode="numeric" step="1" min="0" value="0" />
-        <label>المبلغ النقدي الموجود عند الإقفال (ريال)</label>
-        <input id="wDecl" type="number" inputmode="numeric" step="1" min="0" placeholder="مثال: 150000" />
-        <label>المصروفات والسحوبات (ريال)</label>
-        <input id="wExp" type="number" inputmode="numeric" step="1" min="0" value="0" />
-        <label>ملاحظات الوردية</label>
-        <textarea id="wNotes" rows="2"></textarea>
+        <label>الصندوق المخصص لك</label><select id="wBox"></select>
+        <label>الرصيد الافتتاحي المعتمد (ريال)</label><input id="wOpen" type="number" inputmode="numeric" step="1" min="0" value="0" />
+        <label>المبلغ النقدي الموجود عند الإقفال (ريال)</label><input id="wDecl" type="number" inputmode="numeric" step="1" min="0" placeholder="مثال: 150000" />
+        <label>المصروفات والسحوبات (ريال)</label><input id="wExp" type="number" inputmode="numeric" step="1" min="0" value="0" />
+        <label>ملاحظات الوردية</label><textarea id="wNotes" rows="2"></textarea>
         <button class="btn btn-block" style="margin-top:12px;" onclick="submitClosing()">إرسال إقفال الوردية</button>
       </div>
       <div class="card">
-        <h3>سجل عملياتي والمبررات</h3>
-        <div id="workerClosingsList"></div>
+        <h3>سجل عملياتي الشخصية</h3>
+        <div id="workerHistory"></div>
       </div>
     </section>
 
     <!-- ACCOUNTANT BLIND COUNT -->
     <section id="tab-accountant" class="tab-panel hidden">
       <div class="alert a-info">
-        <strong>العد السري مفعّل:</strong> لا يظهر المبلغ المعلن من العامل قبل تثبيت العد الفعلي. المعادلة: الفرق = المعلن - المعدود.
+        <strong>العد السري محمي داخل قاعدة البيانات:</strong> لا يظهر المبلغ المعلن من العامل قبل تثبيت العد الفعلي.
       </div>
       <div class="card hidden" id="lockCard">
-        <h3>تثبيت العد الفعلي للعملية #<span id="lockId"></span></h3>
-        <label>المبلغ المعدود فعلياً (ريال يمني - عدد صحيح)</label>
+        <h3>تثبيت العد الفعلي — عملية #<span id="lockId"></span></h3>
+        <label>المبلغ المعدود فعلياً (ريال يمني)</label>
         <input id="aCounted" type="number" inputmode="numeric" step="1" min="0" />
         <label>سبب التأخير (في حال وجود تأخير)</label>
-        <input id="aDelayReason" type="text" placeholder="اختياري" />
+        <input id="aDelayReason" type="text" />
         <label>ملاحظات المحاسب</label>
         <input id="aNotes" type="text" />
         <div style="display:flex;gap:8px;margin-top:12px;">
-          <button class="btn btn-accent" style="flex:1;" onclick="lockCount()">تثبيت العد وإظهار النتيجة</button>
+          <button class="btn btn-accent" style="flex:1;" onclick="lockCount()">تثبيت العد وإظهار المقارنة</button>
           <button class="btn btn-outline" onclick="document.getElementById('lockCard').classList.add('hidden')">إلغاء</button>
         </div>
         <div id="lockOut" class="alert a-ok hidden" style="margin-top:10px;"></div>
       </div>
       <div class="card">
-        <h3>التصفية المعلقة والمتأخرة (العد السري)</h3>
-        <div id="pendingBlindList"></div>
+        <div class="flex-between">
+          <h3>التصفية المعلقة والمتأخرة</h3>
+          <button class="btn btn-outline btn-sm" onclick="loadAccountant()">تحديث</button>
+        </div>
+        <div id="pendingBlindList" style="margin-top:10px;"></div>
       </div>
       <div class="card">
-        <h3>المبررات والتسويات المالية المستقلة</h3>
-        <div id="justificationsList"></div>
+        <h3>المبررات</h3>
+        <div id="justList"></div>
       </div>
     </section>
 
@@ -215,7 +178,7 @@
         <label>الاسم الكامل</label><input id="uName" />
         <label>رقم الهاتف</label><input id="uPhone" type="tel" />
         <label>كلمة المرور</label><input id="uPass" type="text" />
-        <label>الصلاحية</label>
+        <label>الدور</label>
         <select id="uRole">
           <option value="WORKER">عامل</option>
           <option value="ACCOUNTANT">محاسب</option>
@@ -239,14 +202,14 @@
     <!-- SHORTAGES -->
     <section id="tab-shortages" class="tab-panel hidden">
       <div class="card">
-        <h3>تسجيل نقص دواء</h3>
+        <h3>الإبلاغ عن نقص دواء</h3>
         <label>اسم الدواء</label><input id="sMed" />
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div><label>الكمية المطلوبة</label><input id="sReq" type="number" min="1" value="10" /></div>
+          <div><label>المطلوبة</label><input id="sReq" type="number" min="1" value="10" /></div>
           <div><label>المتوفرة</label><input id="sAvail" type="number" min="0" value="0" /></div>
         </div>
         <label>ملاحظات</label><input id="sNotes" />
-        <button class="btn btn-block" style="margin-top:10px;" onclick="createShortage()">حفظ النقص</button>
+        <button class="btn btn-block" style="margin-top:10px;" onclick="createShortage()">تسجيل النقص</button>
       </div>
       <div class="card">
         <h3>قائمة النواقص</h3>
@@ -259,21 +222,24 @@
       <div class="card no-print">
         <h3>التقارير والتصدير</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-accent" onclick="exportExcelCSV()">تصدير Excel (CSV)</button>
+          <button class="btn btn-accent" onclick="exportCSV()">تصدير Excel (CSV)</button>
           <button class="btn btn-outline" onclick="window.print()">طباعة / حفظ PDF</button>
         </div>
       </div>
-      <div class="card" id="aiCard">
+      <div class="card">
         <h3>تقرير NABDH AI الذكي (غير عقابي)</h3>
-        <div id="aiBox"></div>
+        <div id="aiBox">جاري التحليل...</div>
       </div>
     </section>
 
     <!-- NOTIFICATIONS -->
     <section id="tab-notifications" class="tab-panel hidden">
       <div class="card">
-        <h3>مركز الإشعارات</h3>
-        <div id="notifList"></div>
+        <div class="flex-between">
+          <h3>مركز الإشعارات</h3>
+          <button class="btn btn-outline btn-sm" onclick="loadNotifs()">تحديث</button>
+        </div>
+        <div id="notifList" style="margin-top:10px;"></div>
       </div>
     </section>
 
@@ -289,73 +255,80 @@
   <nav id="bottomNav" class="bottom-nav hidden no-print"></nav>
 
   <script>
-    const DB_KEY = "nabdh_cash_standalone_v1";
+    const DEFAULT_SB_URL = "https://zjseavpzlziiqhoamphk.supabase.co";
+    const DEFAULT_SB_KEY = "sb_publishable_s944ZJ_HkSB2QSHWmgLXSQ_0T1cKC-F";
     const MANAGER_PHONE = "770439440";
-    const DELAY_THRESHOLD_HOURS = 4;
 
-    function loadDB() {
-      let db = JSON.parse(localStorage.getItem(DB_KEY) || "null");
-      if (!db) {
-        db = {
-          seq: 100,
-          users: [
-            { id: 1, full_name: "المدير الرئيسي - صيدلية نبض", phone: MANAGER_PHONE, pass: "Nabdh@770439440", role: "MANAGER", active: true }
-          ],
-          cashboxes: [],
-          closings: [],
-          justifications: [],
-          settlements: [],
-          shortages: [],
-          notifications: [],
-          audit: [
-            { id: 1, at: new Date().toISOString(), role: "SYSTEM", action: "SEED_MANAGER", entity: "USER #1", reason: "إنشاء حساب المدير الرئيسي الأولي 770439440" }
-          ]
-        };
-        saveDB(db);
+    let SB_URL = (localStorage.getItem("nabdh_sb_url") || DEFAULT_SB_URL).replace(/\/+$/, "");
+    let SB_KEY = localStorage.getItem("nabdh_sb_key") || DEFAULT_SB_KEY;
+    let USER = JSON.parse(localStorage.getItem("nabdh_sb_user") || "null");
+    let LAST_CLOSINGS = [];
+
+    document.getElementById("sbUrl").value = SB_URL;
+    document.getElementById("sbKey").value = SB_KEY;
+
+    async function sbFetch(path, opts = {}) {
+      SB_URL = (document.getElementById("sbUrl").value || SB_URL || DEFAULT_SB_URL).trim().replace(/\/+$/, "");
+      SB_KEY = (document.getElementById("sbKey").value || SB_KEY || DEFAULT_SB_KEY).trim();
+      localStorage.setItem("nabdh_sb_url", SB_URL);
+      localStorage.setItem("nabdh_sb_key", SB_KEY);
+
+      const baseHeaders = {
+        "apikey": SB_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      };
+      // Only attach Bearer header for legacy JWT keys (eyJ...); publishable keys use apikey header directly
+      if (SB_KEY.startsWith("eyJ")) {
+        baseHeaders["Authorization"] = "Bearer " + SB_KEY;
       }
-      return db;
+
+      const res = await fetch(SB_URL + "/rest/v1/" + path, Object.assign({}, opts, {
+        headers: Object.assign(baseHeaders, opts.headers || {})
+      }));
+      const txt = await res.text();
+      let data = null;
+      try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
+      if (!res.ok) throw new Error((data && (data.message || data.hint)) || `HTTP ${res.status}`);
+      return data;
     }
 
-    function saveDB(db) { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
-    function nextId(db) { db.seq += 1; return db.seq; }
-
-    let DB = loadDB();
-    let USER = JSON.parse(sessionStorage.getItem("nabdh_user_sess") || "null");
-
-    function addAudit(action, entity, reason, oldVal = null, newVal = null) {
-      DB.audit.unshift({
-        id: nextId(DB),
-        at: new Date().toISOString(),
-        actor: USER ? USER.full_name : "SYSTEM",
-        role: USER ? USER.role : "SYSTEM",
-        action, entity, reason, oldVal, newVal
-      });
+    async function testSupabase() {
+      const st = document.getElementById("sbStatus");
+      st.textContent = "جاري الفحص...";
+      try {
+        await sbFetch("nabdh_cashboxes?select=id&limit=1");
+        st.textContent = "✅ متصل بنجاح بقاعدة بيانات صيدلية نبض!";
+        st.style.color = "#166534";
+      } catch (e) {
+        st.textContent = "❌ فشل الاتصال: " + e.message;
+        st.style.color = "#c1121f";
+      }
     }
 
-    function addNotif(recipientId, group, title, body, dedupeKey) {
-      if (DB.notifications.some(n => n.dedupeKey === dedupeKey)) return;
-      DB.notifications.unshift({
-        id: nextId(DB), dedupeKey, recipientId, group, title, body,
-        isRead: false, at: new Date().toISOString()
-      });
-    }
-
-    function doLogin() {
-      const phone = document.getElementById("loginPhone").value.trim();
-      const pass = document.getElementById("loginPass").value;
+    async function doLogin() {
       const err = document.getElementById("loginErr");
       err.classList.add("hidden");
-      DB = loadDB();
-      const u = DB.users.find(x => x.phone === phone && x.pass === pass);
-      if (!u) { err.textContent = "رقم الهاتف أو كلمة المرور غير صحيحة"; err.classList.remove("hidden"); return; }
-      if (!u.active) { err.textContent = "تم تعطيل هذا الحساب من قبل المدير"; err.classList.remove("hidden"); return; }
-      USER = u;
-      sessionStorage.setItem("nabdh_user_sess", JSON.stringify(USER));
-      initApp();
+      try {
+        const rows = await sbFetch("rpc/nabdh_login", {
+          method: "POST",
+          body: JSON.stringify({
+            p_phone: document.getElementById("loginPhone").value.trim(),
+            p_password: document.getElementById("loginPass").value
+          })
+        });
+        if (!rows || !rows.length) throw new Error("رقم الهاتف أو كلمة المرور غير صحيحة");
+        USER = rows[0];
+        localStorage.setItem("nabdh_sb_user", JSON.stringify(USER));
+        initApp();
+      } catch (e) {
+        err.textContent = e.message;
+        err.classList.remove("hidden");
+      }
     }
 
     function logout() {
-      sessionStorage.removeItem("nabdh_user_sess");
+      localStorage.removeItem("nabdh_sb_user");
       USER = null;
       location.reload();
     }
@@ -366,7 +339,7 @@
       document.getElementById("appView").classList.remove("hidden");
       document.getElementById("topActions").classList.remove("hidden");
       document.getElementById("bottomNav").classList.remove("hidden");
-      document.getElementById("topSubtitle").textContent = `${USER.full_name} (${USER.role}) — ${USER.phone}`;
+      document.getElementById("topSub").textContent = `${USER.full_name} (${USER.role}) — ${USER.phone}`;
 
       const tabs = [];
       if (USER.role === "MANAGER") {
@@ -374,13 +347,14 @@
       } else if (USER.role === "ACCOUNTANT") {
         tabs.push(["accountant", "العد السري"], ["shortages", "النواقص"], ["reports", "التقارير"]);
       } else {
-        tabs.push(["worker", "صندوقي"], ["shortages", "النواقص"], ["reports", "تقاريري"]);
+        tabs.push(["worker", "صندوقي"], ["shortages", "النواقص"]);
       }
       document.getElementById("bottomNav").innerHTML = tabs.map(([id, lbl]) =>
         `<button id="nav-${id}" onclick="openTab('${id}')">${lbl}</button>`
       ).join("");
+      updateOfflineBanner();
       openTab(tabs[0][0]);
-      renderNotifs();
+      loadNotifs();
     }
 
     function openTab(id) {
@@ -388,168 +362,156 @@
       document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
       document.getElementById("tab-" + id)?.classList.remove("hidden");
       document.getElementById("nav-" + id)?.classList.add("active");
-      DB = loadDB();
-      if (id === "dashboard") renderDashboard();
-      if (id === "worker") renderWorker();
-      if (id === "accountant") renderAccountant();
-      if (id === "admin") renderAdmin();
-      if (id === "shortages") renderShortages();
-      if (id === "reports") renderReports();
-      if (id === "notifications") renderNotifs();
-      if (id === "audit") renderAudit();
+      if (id === "dashboard") loadDashboard();
+      if (id === "worker") loadWorker();
+      if (id === "accountant") loadAccountant();
+      if (id === "admin") loadAdmin();
+      if (id === "shortages") loadShortages();
+      if (id === "reports") loadReports();
+      if (id === "notifications") loadNotifs();
+      if (id === "audit") loadAudit();
     }
 
-    function hoursBetween(iso1, iso2) {
-      return Math.round(((new Date(iso2) - new Date(iso1)) / 3600000) * 10) / 10;
+    function updateOfflineBanner() {
+      const q = JSON.parse(localStorage.getItem("nabdh_sb_offline_q") || "[]");
+      const b = document.getElementById("offlineBanner");
+      if (q.length) {
+        document.getElementById("offlineText").textContent = `يوجد ${q.length} إقفال محفوظ محلياً بانتظار المزامنة`;
+        b.classList.remove("hidden");
+      } else b.classList.add("hidden");
     }
 
-    function renderDashboard() {
-      const now = new Date().toISOString();
-      const pending = DB.closings.filter(c => c.status !== "COUNTED");
-      const delayed = pending.filter(c => hoursBetween(c.submittedAt, now) > DELAY_THRESHOLD_HOURS);
-      const shortages = DB.closings.filter(c => c.resultType === "SHORTAGE");
-      const surpluses = DB.closings.filter(c => c.resultType === "SURPLUS");
-      const balanced = DB.closings.filter(c => c.resultType === "BALANCED");
-      const sumShort = shortages.reduce((a, c) => a + c.diff, 0);
-      const sumSurp = surpluses.reduce((a, c) => a + Math.abs(c.diff), 0);
+    async function syncOfflineQueue() {
+      const q = JSON.parse(localStorage.getItem("nabdh_sb_offline_q") || "[]");
+      if (!q.length) return;
+      const rem = [];
+      for (const item of q) {
+        try { await sbFetch("nabdh_closings", { method: "POST", body: JSON.stringify(item) }); }
+        catch { rem.push(item); }
+      }
+      localStorage.setItem("nabdh_sb_offline_q", JSON.stringify(rem));
+      updateOfflineBanner();
+    }
+
+    async function loadDashboard() {
+      const [closings, users, boxes] = await Promise.all([
+        sbFetch("nabdh_closings?select=*&order=submitted_at.desc&limit=100"),
+        sbFetch("nabdh_users?select=id,full_name,phone,role,is_active"),
+        sbFetch("nabdh_cashboxes?select=id,box_number,name")
+      ]);
+      LAST_CLOSINGS = closings;
+      const pending = closings.filter(c => c.status !== "COUNTED");
+      const shortages = closings.filter(c => c.result_type === "SHORTAGE");
+      const surpluses = closings.filter(c => c.result_type === "SURPLUS");
+      const balanced = closings.filter(c => c.result_type === "BALANCED");
+      const sumShort = shortages.reduce((a, c) => a + Number(c.difference_amount || 0), 0);
+      const sumSurp = surpluses.reduce((a, c) => a + Math.abs(Number(c.difference_amount || 0)), 0);
 
       const cards = [
-        ["الموظفون", DB.users.filter(u => u.active).length, ""],
-        ["الصناديق", DB.cashboxes.length, ""],
+        ["الموظفون", users.filter(u => u.is_active).length, ""],
+        ["الصناديق", boxes.length, ""],
         ["تصفية معلقة", pending.length, "warn"],
-        ["تصفية متأخرة", delayed.length, "danger"],
         ["إجمالي العجز", sumShort.toLocaleString() + " ر.ي", "danger"],
         ["إجمالي الزيادة", sumSurp.toLocaleString() + " ر.ي", "ok"],
-        ["صناديق متساوية", balanced.length, "ok"],
-        ["مبررات معلقة", DB.justifications.filter(j => j.status === "PENDING").length, "warn"]
+        ["صناديق متساوية", balanced.length, "ok"]
       ];
       document.getElementById("kpiGrid").innerHTML = cards.map(([l, v, c]) =>
         `<div class="kpi"><div class="kpi-label">${l}</div><div class="kpi-val ${c}">${v}</div></div>`
       ).join("");
 
-      document.getElementById("allClosingsList").innerHTML = DB.closings.map(c => {
-        const box = DB.cashboxes.find(b => b.id === c.cashboxId);
-        const w = DB.users.find(u => u.id === c.workerId);
-        const waText = encodeURIComponent(`NABDH CASH | عملية #${c.id} | صندوق ${box?.boxNumber || ""} | العامل: ${w?.full_name || ""} | النتيجة: ${c.resultType || "معلقة"} | الفرق: ${c.diff ?? 0} ريال`);
+      document.getElementById("allClosingsList").innerHTML = closings.map(c => {
+        const box = boxes.find(b => b.id === c.cashbox_id);
+        const w = users.find(u => u.id === c.worker_id);
+        const waMsg = encodeURIComponent(`NABDH CASH | عملية #${c.id} | ${box?.box_number || ""} | ${w?.full_name || ""} | النتيجة: ${c.result_type || "معلقة"} | الفرق: ${c.difference_amount ?? 0} ريال`);
         return `<div class="item-row">
           <div class="flex-between">
-            <strong>#${c.id} — ${box?.boxNumber || ""} (${w?.full_name || ""})</strong>
-            <span class="badge ${c.resultType === 'SHORTAGE' ? 'b-danger' : c.resultType === 'SURPLUS' ? 'b-warn' : 'b-ok'}">${c.resultType || "بانتظار العد"}</span>
+            <strong>#${c.id} — ${box?.box_number || ""} (${w?.full_name || ""})</strong>
+            <span class="badge ${c.result_type === 'SHORTAGE' ? 'b-danger' : c.result_type === 'SURPLUS' ? 'b-warn' : 'b-ok'}">${c.result_type || "بانتظار العد"}</span>
           </div>
-          <div style="font-size:0.84rem;color:var(--muted);margin:6px 0;">
-            المعلن: ${c.declared.toLocaleString()} | المعدود: ${c.counted != null ? c.counted.toLocaleString() : "-"} | الفرق: ${c.diff != null ? c.diff.toLocaleString() + " ر.ي" : "-"}
-          </div>
+          <div style="font-size:0.84rem;color:var(--muted);margin:5px 0;">المعلن: ${Number(c.declared_cash_amount).toLocaleString()} | المعدود: ${c.counted_cash_amount != null ? Number(c.counted_cash_amount).toLocaleString() : "-"} | الفرق: ${c.difference_amount != null ? Number(c.difference_amount).toLocaleString() + " ر.ي" : "-"}</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${c.status === "COUNTED" ? `<button class="btn btn-outline btn-sm" onclick="reopenClosing(${c.id})">إعادة فتح (مدير)</button>` : ""}
-            <a class="btn btn-accent btn-sm" href="https://wa.me/967${MANAGER_PHONE}?text=${waText}" target="_blank">إرسال عبر واتساب</a>
-            <a class="btn btn-outline btn-sm" href="sms:${MANAGER_PHONE}?body=${waText}">إرسال SMS</a>
+            <a class="btn btn-accent btn-sm" href="https://wa.me/967${MANAGER_PHONE}?text=${waMsg}" target="_blank">واتساب</a>
+            <a class="btn btn-outline btn-sm" href="sms:${MANAGER_PHONE}?body=${waMsg}">SMS</a>
           </div>
         </div>`;
-      }).join("") || "<p>لا توجد عمليات إقفال بعد. أضف عاملاً وصندوقاً من تبويب الإدارة للبدء.</p>";
+      }).join("") || "<p>لا توجد عمليات بعد. أنشئ عاملاً وصندوقاً من تبويب الإدارة للبدء.</p>";
     }
 
-    function reopenClosing(id) {
-      const reason = prompt("أدخل سبب إعادة فتح العملية (إلزامي لسجل التدقيق):");
-      if (!reason || reason.trim().length < 3) return;
-      const c = DB.closings.find(x => x.id === id);
-      if (!c) return;
-      c.status = "REOPENED";
-      addAudit("REOPEN_CLOSING", `CLOSING #${id}`, reason.trim());
-      saveDB(DB);
-      renderDashboard();
+    async function loadWorker() {
+      await syncOfflineQueue();
+      const boxes = await sbFetch(`nabdh_cashboxes?assigned_worker_id=eq.${USER.id}&is_active=eq.true`);
+      document.getElementById("wBox").innerHTML = boxes.map(b => `<option value="${b.id}">${b.box_number} - ${b.name}</option>`).join("") || '<option value="">لا يوجد صندوق مخصص لك</option>';
+      const mine = await sbFetch(`nabdh_closings?worker_id=eq.${USER.id}&order=submitted_at.desc&limit=20`);
+      document.getElementById("workerHistory").innerHTML = mine.map(c => `
+        <div class="item-row">
+          <div class="flex-between"><strong>عملية #${c.id}</strong><span class="badge ${c.result_type === 'SHORTAGE' ? 'b-danger' : 'b-info'}">${c.result_type || c.status}</span></div>
+          <div style="font-size:0.84rem;margin:4px 0;">المعلن: ${Number(c.declared_cash_amount).toLocaleString()} | المعدود: ${c.counted_cash_amount != null ? Number(c.counted_cash_amount).toLocaleString() : "بانتظار المحاسب"} | الفرق: ${c.difference_amount != null ? Number(c.difference_amount).toLocaleString() + " ر.ي" : "-"}</div>
+          ${(c.result_type === "SHORTAGE" || c.result_type === "SURPLUS") ? `<button class="btn btn-warn btn-sm" onclick="submitJust(${c.id}, '${c.result_type}')">تقديم مبرر</button>` : ""}
+        </div>`).join("") || "<p>لا توجد عمليات سابقة</p>";
     }
 
-    function renderWorker() {
-      const myBoxes = DB.cashboxes.filter(b => b.workerId === USER.id);
-      document.getElementById("wBox").innerHTML = myBoxes.map(b => `<option value="${b.id}">${b.boxNumber} - ${b.name}</option>`).join("") || '<option value="">لم يتم تخصيص صندوق لك بعد</option>';
-      const mine = DB.closings.filter(c => c.workerId === USER.id);
-      document.getElementById("workerClosingsList").innerHTML = mine.map(c => {
-        const box = DB.cashboxes.find(b => b.id === c.cashboxId);
-        return `<div class="item-row">
-          <div class="flex-between">
-            <strong>#${c.id} — ${box?.boxNumber || ""}</strong>
-            <span class="badge ${c.resultType === 'SHORTAGE' ? 'b-danger' : 'b-info'}">${c.resultType || "بانتظار المحاسب"}</span>
-          </div>
-          <div style="font-size:0.84rem;margin:5px 0;">المعلن: ${c.declared.toLocaleString()} ر.ي | المعدود: ${c.counted != null ? c.counted.toLocaleString() + " ر.ي" : "بانتظار العد"} | الفرق: ${c.diff != null ? c.diff.toLocaleString() + " ر.ي" : "-"}</div>
-          ${(c.resultType === "SHORTAGE" || c.resultType === "SURPLUS") ? `<button class="btn btn-warn btn-sm" onclick="submitJustification(${c.id}, '${c.resultType}')">تقديم مبرر</button>` : ""}
-        </div>`;
-      }).join("") || "<p>لا توجد عمليات سابقة</p>";
-    }
+    async function submitClosing() {
+      const cashbox_id = parseInt(document.getElementById("wBox").value, 10);
+      const opening_balance = parseInt(document.getElementById("wOpen").value, 10);
+      const declared_cash_amount = parseInt(document.getElementById("wDecl").value, 10);
+      const total_expenses = parseInt(document.getElementById("wExp").value || "0", 10);
+      const worker_notes = document.getElementById("wNotes").value.trim();
+      if (!cashbox_id || isNaN(declared_cash_amount)) return alert("تأكد من الصندوق والمبلغ الصحيح");
 
-    function submitClosing() {
-      const boxId = parseInt(document.getElementById("wBox").value, 10);
-      const opening = parseInt(document.getElementById("wOpen").value, 10);
-      const declared = parseInt(document.getElementById("wDecl").value, 10);
-      const expenses = parseInt(document.getElementById("wExp").value || "0", 10);
-      const notes = document.getElementById("wNotes").value.trim();
-      if (!boxId) return alert("لا يوجد صندوق مخصص لك.");
-      if (!Number.isInteger(opening) || !Number.isInteger(declared) || opening < 0 || declared < 0) return alert("يرجى إدخال مبالغ صحيحة بالريال اليمني فقط.");
-
-      const c = {
-        id: nextId(DB), cashboxId: boxId, workerId: USER.id,
-        opening, declared, expenses, notes,
-        status: "PENDING_COUNT", submittedAt: new Date().toISOString(),
-        counted: null, countedAt: null, diff: null, resultType: null, accountantId: null, delayReason: null
+      const payload = {
+        client_submission_id: "sb-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+        cashbox_id, worker_id: USER.id, opening_balance, declared_cash_amount, total_expenses, worker_notes
       };
-      DB.closings.unshift(c);
-      addAudit("SUBMIT_CLOSING", `CLOSING #${c.id}`, "إقفال وردية عامل", null, { declared, expenses });
-      addNotif(USER.id, "OPERATIONS", "تم تسجيل إقفال الوردية", `تم تسجيل عملية #${c.id} وبانتظار عد المحاسب.`, `sub:${c.id}:w`);
-      DB.users.filter(u => u.role === "ACCOUNTANT" && u.active).forEach(acc => {
-        addNotif(acc.id, "OPERATIONS", "إقفال بانتظار العد السري", `أرسل ${USER.full_name} إقفال صندوق #${c.id}.`, `sub:${c.id}:a:${acc.id}`);
-      });
-      saveDB(DB);
-      const m = document.getElementById("workerMsg");
-      m.textContent = `✅ تم إرسال إقفال الوردية #${c.id} بنجاح.`;
-      m.classList.remove("hidden");
-      renderWorker();
-      renderNotifs();
+      const msg = document.getElementById("workerMsg");
+      try {
+        const res = await sbFetch("nabdh_closings", { method: "POST", body: JSON.stringify(payload) });
+        msg.textContent = `✅ تم إرسال إقفال الوردية #${res[0].id} ومزامنته مع المحاسب والمدير!`;
+        msg.className = "alert a-ok"; msg.classList.remove("hidden");
+        loadWorker();
+      } catch (e) {
+        const q = JSON.parse(localStorage.getItem("nabdh_sb_offline_q") || "[]");
+        q.push(payload); localStorage.setItem("nabdh_sb_offline_q", JSON.stringify(q));
+        updateOfflineBanner();
+        msg.textContent = "⚠️ انقطع الإنترنت — تم حفظ العملية محلياً للمزامنة التلقائية.";
+        msg.className = "alert a-warn"; msg.classList.remove("hidden");
+      }
     }
 
-    function submitJustification(closingId, type) {
+    async function submitJust(closingId, type) {
       const txt = prompt("اكتب المبرر بالتفصيل:");
       if (!txt || txt.trim().length < 4) return;
-      const j = {
-        id: nextId(DB), closingId, userId: USER.id, type, reasonText: txt.trim(),
-        status: "PENDING", reviewReason: null, at: new Date().toISOString()
-      };
-      DB.justifications.unshift(j);
-      addAudit("SUBMIT_JUSTIFICATION", `JUSTIFICATION #${j.id}`, txt.trim());
-      saveDB(DB);
+      await sbFetch("nabdh_justifications", {
+        method: "POST",
+        body: JSON.stringify({ closing_id: closingId, submitted_by: USER.id, variance_type: type, reason_text: txt.trim() })
+      });
       alert("تم إرسال المبرر للمحاسب والمدير.");
     }
 
-    function renderAccountant() {
-      const now = new Date().toISOString();
-      const pending = DB.closings.filter(c => c.status !== "COUNTED");
-      // STRICT BLIND COUNT: declared amount is NEVER shown here!
-      document.getElementById("pendingBlindList").innerHTML = pending.map(c => {
-        const box = DB.cashboxes.find(b => b.id === c.cashboxId);
-        const w = DB.users.find(u => u.id === c.workerId);
-        const hrs = hoursBetween(c.submittedAt, now);
-        const isDelayed = hrs > DELAY_THRESHOLD_HOURS;
-        return `<div class="item-row">
-          <div class="flex-between">
-            <strong>#${c.id} — ${box?.boxNumber || ""} (${w?.full_name || ""})</strong>
-            <span class="badge ${isDelayed ? 'b-danger' : 'b-info'}">التأخير: ${hrs} ساعة</span>
-          </div>
-          <div style="font-size:0.84rem;color:var(--muted);margin:6px 0;">الافتتاحي: ${c.opening.toLocaleString()} | المصروفات: ${c.expenses.toLocaleString()} | المبلغ المعلن: 🔒 سري</div>
-          <button class="btn btn-accent btn-block" onclick="openLock(${c.id})">إدخال العد السري وتثبيته</button>
-        </div>`;
-      }).join("") || "<p>لا توجد عمليات بانتظار العد حالياً.</p>";
-
-      document.getElementById("justificationsList").innerHTML = DB.justifications.map(j => `
+    async function loadAccountant() {
+      const [rows, justs] = await Promise.all([
+        sbFetch("rpc/nabdh_get_pending_blind", { method: "POST", body: "{}" }),
+        sbFetch("nabdh_justifications?order=created_at.desc&limit=30")
+      ]);
+      document.getElementById("pendingBlindList").innerHTML = rows.map(r => `
         <div class="item-row">
           <div class="flex-between">
-            <strong>مبرر #${j.id} (عملية #${j.closingId} - ${j.type})</strong>
-            <span class="badge b-warn">${j.status}</span>
+            <strong>#${r.id} — ${r.box_number} (${r.worker_name})</strong>
+            <span class="badge ${Number(r.delay_hours) > 4 ? 'b-danger' : 'b-info'}">التأخير: ${r.delay_hours} س</span>
           </div>
-          <p style="margin:6px 0;font-size:0.86rem;">${j.reasonText}</p>
+          <div style="font-size:0.84rem;color:var(--muted);margin:6px 0;">الافتتاحي: ${Number(r.opening_balance).toLocaleString()} | المصروفات: ${Number(r.total_expenses).toLocaleString()} | المعلن: 🔒 سري</div>
+          <button class="btn btn-accent btn-block" onclick="openLock(${r.id})">إدخال العد السري وتثبيته</button>
+        </div>`).join("") || "<p>لا توجد عمليات بانتظار العد حالياً</p>";
+
+      document.getElementById("justList").innerHTML = justs.map(j => `
+        <div class="item-row">
+          <div class="flex-between"><strong>مبرر #${j.id} (عملية #${j.closing_id} - ${j.variance_type})</strong><span class="badge b-warn">${j.status}</span></div>
+          <p style="margin:5px 0;font-size:0.86rem;">${j.reason_text}</p>
           ${j.status === "PENDING" ? `
             <div style="display:flex;gap:6px;">
-              <button class="btn btn-accent btn-sm" onclick="reviewJust(${j.id}, 'APPROVED')">قبول المبرر</button>
-              <button class="btn btn-danger btn-sm" onclick="reviewJust(${j.id}, 'REJECTED')">رفض المبرر</button>
-            </div>` : `<small style="color:var(--muted);">قرار المراجعة: ${j.reviewReason || "-"}</small>`}
-        </div>`).join("") || "<p>لا توجد مبررات مسجلة.</p>";
+              <button class="btn btn-accent btn-sm" onclick="reviewJust(${j.id}, 'APPROVED')">قبول</button>
+              <button class="btn btn-danger btn-sm" onclick="reviewJust(${j.id}, 'REJECTED')">رفض</button>
+            </div>` : `<small style="color:var(--muted);">القرار: ${j.review_reason || "-"}</small>`}
+        </div>`).join("") || "<p>لا توجد مبررات</p>";
     }
 
     function openLock(id) {
@@ -558,129 +520,117 @@
       document.getElementById("lockOut").classList.add("hidden");
     }
 
-    function lockCount() {
+    async function lockCount() {
       const id = parseInt(document.getElementById("lockId").textContent, 10);
       const counted = parseInt(document.getElementById("aCounted").value, 10);
-      if (!Number.isInteger(counted) || counted < 0) return alert("أدخل مبلغاً صحيحاً بالريال اليمني");
-      const c = DB.closings.find(x => x.id === id);
-      if (!c) return;
-      const diff = c.declared - counted;
-      const resType = diff > 0 ? "SHORTAGE" : diff < 0 ? "SURPLUS" : "BALANCED";
-      c.counted = counted;
-      c.countedAt = new Date().toISOString();
-      c.diff = diff;
-      c.resultType = resType;
-      c.accountantId = USER.id;
-      c.delayReason = document.getElementById("aDelayReason").value.trim() || null;
-      c.accountantNotes = document.getElementById("aNotes").value.trim() || null;
-      c.status = "COUNTED";
-
-      addAudit("LOCK_COUNT", `CLOSING #${c.id}`, "تثبيت العد الفعلي", null, { declared: c.declared, counted, diff, resType });
-      const label = resType === "SHORTAGE" ? `عجز ${diff.toLocaleString()} ريال` : resType === "SURPLUS" ? `زيادة ${Math.abs(diff).toLocaleString()} ريال` : "متساوٍ";
-      addNotif(c.workerId, "VARIANCE", `نتيجة تصفية #${c.id}`, `النتيجة: ${label}`, `lock:${c.id}:w`);
-      if (resType !== "BALANCED") {
-        DB.users.filter(u => u.role === "MANAGER").forEach(m => {
-          addNotif(m.id, "VARIANCE", `تنبيه ${label} (عملية #${c.id})`, `المعلن: ${c.declared.toLocaleString()} | المعدود: ${counted.toLocaleString()}`, `lock:${c.id}:m:${m.id}`);
-        });
-      }
-      saveDB(DB);
+      if (isNaN(counted) || counted < 0) return alert("أدخل مبلغاً صحيحاً بالريال اليمني");
+      const res = await sbFetch("rpc/nabdh_lock_count", {
+        method: "POST",
+        body: JSON.stringify({
+          p_closing_id: id, p_accountant_id: USER.id, p_counted_amount: counted,
+          p_delay_reason: document.getElementById("aDelayReason").value || null,
+          p_notes: document.getElementById("aNotes").value || null
+        })
+      });
       const out = document.getElementById("lockOut");
-      out.innerHTML = `✅ تم تثبيت العد! المعلن: <b>${c.declared.toLocaleString()}</b> | المعدود: <b>${counted.toLocaleString()}</b> | النتيجة: <b>${label}</b>`;
+      out.innerHTML = `✅ تم تثبيت العد! المعلن: <b>${Number(res.declared_cash_amount).toLocaleString()}</b> | المعدود: <b>${Number(res.counted_cash_amount).toLocaleString()}</b> | الفرق: <b>${Number(res.difference_amount).toLocaleString()} ريال</b> (${res.result_type})`;
       out.classList.remove("hidden");
-      renderAccountant();
-      renderNotifs();
+      loadAccountant();
     }
 
-    function reviewJust(id, decision) {
-      const reason = prompt("اكتب سبب القرار (ملاحظة: قبول المبرر لا يحذف العجز أو الزيادة المحاسبية):");
+    async function reviewJust(id, decision) {
+      const reason = prompt("سبب القرار (ملاحظة: قبول المبرر لا يحذف العجز أو الزيادة المحاسبية):");
       if (!reason) return;
-      const j = DB.justifications.find(x => x.id === id);
-      if (!j) return;
-      j.status = decision;
-      j.reviewReason = reason;
-      addAudit("REVIEW_JUSTIFICATION", `JUSTIFICATION #${id}`, reason, null, { decision });
-      saveDB(DB);
-      renderAccountant();
+      await sbFetch(`nabdh_justifications?id=eq.${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status: decision, reviewed_by: USER.id, review_reason: reason })
+      });
+      loadAccountant();
     }
 
-    function renderAdmin() {
-      const workers = DB.users.filter(u => u.role === "WORKER" && u.active);
+    async function loadAdmin() {
+      const users = await sbFetch("nabdh_users?select=id,full_name,phone,role,is_active&order=id.asc");
+      const workers = users.filter(u => u.role === "WORKER" && u.is_active);
       document.getElementById("bWorker").innerHTML = '<option value="">بدون تخصيص</option>' +
         workers.map(w => `<option value="${w.id}">${w.full_name} (${w.phone})</option>`).join("");
-      document.getElementById("usersList").innerHTML = DB.users.map(u => `
+      document.getElementById("usersList").innerHTML = users.map(u => `
         <div class="item-row flex-between">
           <div><strong>${u.full_name}</strong> (${u.role})<div style="font-size:0.8rem;color:var(--muted);">${u.phone}</div></div>
-          <span class="badge ${u.active ? 'b-ok' : 'b-danger'}">${u.active ? "نشط" : "معطّل"}</span>
+          <span class="badge ${u.is_active ? 'b-ok' : 'b-danger'}">${u.is_active ? "نشط" : "معطّل"}</span>
         </div>`).join("");
     }
 
-    function createUser() {
-      const full_name = document.getElementById("uName").value.trim();
-      const phone = document.getElementById("uPhone").value.trim();
-      const pass = document.getElementById("uPass").value;
-      const role = document.getElementById("uRole").value;
-      if (!full_name || !phone || !pass) return alert("أكمل جميع الحقول");
-      if (DB.users.some(u => u.phone === phone)) return alert("رقم الهاتف مسجل مسبقاً");
-      const u = { id: nextId(DB), full_name, phone, pass, role, active: true };
-      DB.users.push(u);
-      addAudit("CREATE_USER", `USER #${u.id}`, `إنشاء حساب ${role}`);
-      saveDB(DB);
-      alert("تم إنشاء الحساب بنجاح");
-      renderAdmin();
+    async function createUser() {
+      await sbFetch("rpc/nabdh_create_user", {
+        method: "POST",
+        body: JSON.stringify({
+          p_actor_id: USER.id,
+          p_full_name: document.getElementById("uName").value,
+          p_phone: document.getElementById("uPhone").value,
+          p_password: document.getElementById("uPass").value,
+          p_role: document.getElementById("uRole").value
+        })
+      });
+      alert("تم إنشاء المستخدم بنجاح!");
+      loadAdmin();
     }
 
-    function createCashbox() {
-      const boxNumber = document.getElementById("bNum").value.trim();
-      const name = document.getElementById("bName").value.trim();
+    async function createCashbox() {
       const wid = document.getElementById("bWorker").value;
-      if (!boxNumber || !name) return alert("أدخل رقم واسم الصندوق");
-      const cb = { id: nextId(DB), boxNumber, name, workerId: wid ? parseInt(wid, 10) : null };
-      DB.cashboxes.push(cb);
-      addAudit("CREATE_CASHBOX", `CASHBOX #${cb.id}`, `إضافة صندوق ${boxNumber}`);
-      saveDB(DB);
-      alert("تم حفظ الصندوق بنجاح");
+      await sbFetch("nabdh_cashboxes", {
+        method: "POST",
+        body: JSON.stringify({
+          box_number: document.getElementById("bNum").value.trim(),
+          name: document.getElementById("bName").value.trim(),
+          assigned_worker_id: wid ? parseInt(wid, 10) : null
+        })
+      });
+      alert("تم إضافة الصندوق بنجاح!");
     }
 
-    function renderShortages() {
-      const rows = USER.role === "WORKER" ? DB.shortages.filter(s => s.userId === USER.id) : DB.shortages;
+    async function loadShortages() {
+      const q = USER.role === "WORKER" ? `nabdh_shortages?reported_by=eq.${USER.id}&order=reported_at.desc` : "nabdh_shortages?order=reported_at.desc";
+      const rows = await sbFetch(q);
       document.getElementById("shortagesList").innerHTML = rows.map(s => `
         <div class="item-row">
-          <div class="flex-between"><strong>${s.med}</strong><span class="badge b-info">${s.status}</span></div>
-          <div style="font-size:0.82rem;color:var(--muted);">المطلوبة: ${s.req} | المتوفرة: ${s.avail} | ${s.reporter}</div>
+          <div class="flex-between"><strong>${s.medicine_name}</strong><span class="badge b-info">${s.status}</span></div>
+          <div style="font-size:0.84rem;color:var(--muted);">المطلوبة: ${s.required_quantity} | المتوفرة: ${s.available_quantity}</div>
         </div>`).join("") || "<p>لا توجد نواقص</p>";
     }
 
-    function createShortage() {
-      const med = document.getElementById("sMed").value.trim();
-      const req = parseInt(document.getElementById("sReq").value, 10);
-      const avail = parseInt(document.getElementById("sAvail").value || "0", 10);
-      if (!med || !req) return alert("أدخل اسم الدواء والكمية المطلوبة");
-      DB.shortages.unshift({ id: nextId(DB), med, req, avail, notes: document.getElementById("sNotes").value.trim(), status: "جديد", userId: USER.id, reporter: USER.full_name, at: new Date().toISOString() });
-      saveDB(DB);
-      renderShortages();
+    async function createShortage() {
+      await sbFetch("nabdh_shortages", {
+        method: "POST",
+        body: JSON.stringify({
+          reported_by: USER.id,
+          medicine_name: document.getElementById("sMed").value.trim(),
+          required_quantity: parseInt(document.getElementById("sReq").value, 10),
+          available_quantity: parseInt(document.getElementById("sAvail").value || "0", 10),
+          notes: document.getElementById("sNotes").value.trim()
+        })
+      });
+      alert("تم تسجيل النقص");
+      loadShortages();
     }
 
-    function renderReports() {
-      const shortages = DB.closings.filter(c => c.resultType === "SHORTAGE");
-      const surpluses = DB.closings.filter(c => c.resultType === "SURPLUS");
-      const sumShort = shortages.reduce((a, c) => a + c.diff, 0);
-      const sumSurp = surpluses.reduce((a, c) => a + Math.abs(c.diff), 0);
+    async function loadReports() {
+      const closings = await sbFetch("nabdh_closings?select=*&order=submitted_at.desc&limit=200");
+      LAST_CLOSINGS = closings;
+      const shortages = closings.filter(c => c.result_type === "SHORTAGE");
+      const surpluses = closings.filter(c => c.result_type === "SURPLUS");
+      const sumShort = shortages.reduce((a, c) => a + Number(c.difference_amount || 0), 0);
+      const sumSurp = surpluses.reduce((a, c) => a + Math.abs(Number(c.difference_amount || 0)), 0);
       document.getElementById("aiBox").innerHTML = `
-        <div class="alert a-info">هذا التحليل إرشادي وتشغيلي فقط لدعم إدارة الصيدلية، ولا يصدر أي قرارات عقابية أو اتهامات.</div>
-        <p><strong>إجمالي العمليات:</strong> ${DB.closings.length} | <strong>حالات العجز:</strong> ${shortages.length} (${sumShort.toLocaleString()} ريال) | <strong>حالات الزيادة:</strong> ${surpluses.length} (${sumSurp.toLocaleString()} ريال)</p>
+        <div class="alert a-info">هذا التقرير تحليلي وإرشادي فقط لدعم تحسين الإجراءات التشغيلية، ولا يصدر أي قرارات عقابية أو اتهامات بحق أي موظف.</div>
+        <p><strong>إجمالي العمليات:</strong> ${closings.length} | <strong>حالات العجز:</strong> ${shortages.length} (${sumShort.toLocaleString()} ريال) | <strong>حالات الزيادة:</strong> ${surpluses.length} (${sumSurp.toLocaleString()} ريال)</p>
         <ul>
-          <li>${shortages.length > 0 ? "يُنصح بمراجعة توثيق المصروفات اليومية وسندات الصرف للورديات التي شهدت فروقات." : "أداء الصناديق متوازن ومستقر."}</li>
-          <li>حافظ على أخذ نسخة احتياطية JSON يومياً من تبويب الرئيسية لضمان حفظ بياناتك.</li>
+          <li>${shortages.length > 0 ? "يُنصح بمراجعة توثيق المصروفات اليومية وسندات الصرف في الورديات التي شهدت فروقات." : "الأداء العام للصناديق متوازن ومستقر."}</li>
         </ul>`;
     }
 
-    function exportExcelCSV() {
+    function exportCSV() {
       const rows = [["العملية", "الصندوق", "العامل", "المعلن", "المعدود", "الفرق", "النتيجة", "التاريخ"]];
-      DB.closings.forEach(c => {
-        const box = DB.cashboxes.find(b => b.id === c.cashboxId);
-        const w = DB.users.find(u => u.id === c.workerId);
-        rows.push([c.id, box?.boxNumber || "", w?.full_name || "", c.declared, c.counted ?? "", c.diff ?? "", c.resultType || "معلق", c.submittedAt]);
-      });
+      LAST_CLOSINGS.forEach(c => rows.push([c.id, c.cashbox_id, c.worker_id, c.declared_cash_amount, c.counted_cash_amount ?? "", c.difference_amount ?? "", c.result_type || "معلق", c.submitted_at]));
       const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
@@ -688,52 +638,31 @@
       a.click();
     }
 
-    function renderNotifs() {
-      const mine = DB.notifications.filter(n => n.recipientId === USER.id);
-      document.getElementById("unreadBadge").textContent = mine.filter(n => !n.isRead).length;
-      document.getElementById("notifList").innerHTML = mine.map(n => `
-        <div class="item-row" style="border-right:4px solid ${n.isRead ? '#cbd5e1' : 'var(--primary)'};">
-          <strong>${n.title}</strong>
-          <p style="margin:4px 0;font-size:0.86rem;">${n.body}</p>
-          ${!n.isRead ? `<button class="btn btn-outline btn-sm" onclick="markRead(${n.id})">تحديد كمقروء</button>` : '<small style="color:var(--muted);">مقروء</small>'}
-        </div>`).join("") || "<p>لا توجد إشعارات</p>";
+    async function loadNotifs() {
+      try {
+        const rows = await sbFetch(`nabdh_notifications?recipient_id=eq.${USER.id}&order=created_at.desc&limit=50`);
+        document.getElementById("unreadBadge").textContent = rows.filter(n => !n.is_read).length;
+        document.getElementById("notifList").innerHTML = rows.map(n => `
+          <div class="item-row" style="border-right:4px solid ${n.is_read ? '#cbd5e1' : 'var(--primary)'};">
+            <strong>${n.title}</strong>
+            <p style="margin:4px 0;font-size:0.86rem;">${n.body}</p>
+            ${!n.is_read ? `<button class="btn btn-outline btn-sm" onclick="markRead(${n.id})">تحديد كمقروء</button>` : '<small style="color:var(--muted);">مقروء</small>'}
+          </div>`).join("") || "<p>لا توجد إشعارات</p>";
+      } catch {}
     }
 
-    function markRead(id) {
-      const n = DB.notifications.find(x => x.id === id);
-      if (n) { n.isRead = true; saveDB(DB); renderNotifs(); }
+    async function markRead(id) {
+      await sbFetch(`nabdh_notifications?id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ is_read: true }) });
+      loadNotifs();
     }
 
-    function renderAudit() {
-      document.getElementById("auditList").innerHTML = DB.audit.map(a => `
+    async function loadAudit() {
+      const rows = await sbFetch("nabdh_audit_logs?order=created_at.desc&limit=80");
+      document.getElementById("auditList").innerHTML = rows.map(a => `
         <div class="item-row">
-          <div class="flex-between"><strong>${a.action}</strong><span class="badge b-info">${a.role}</span></div>
-          <div style="font-size:0.8rem;color:var(--muted);">${a.entity} | ${a.reason || ""} | ${a.at.slice(0,19).replace("T"," ")}</div>
+          <div class="flex-between"><strong>${a.action}</strong><span class="badge b-info">${a.actor_role || "SYSTEM"}</span></div>
+          <div style="font-size:0.8rem;color:var(--muted);">${a.entity_type} #${a.entity_id || ""} | ${a.reason || ""} | ${a.created_at.slice(0,19).replace("T"," ")}</div>
         </div>`).join("");
-    }
-
-    function exportBackup() {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" }));
-      a.download = `nabdh_cash_backup_${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-    }
-
-    function importBackup(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const parsed = JSON.parse(r.result);
-          if (!parsed.users || !parsed.closings) throw new Error("ملف غير صالح");
-          DB = parsed;
-          saveDB(DB);
-          alert("تمت استعادة النسخة الاحتياطية بنجاح!");
-          renderDashboard();
-        } catch (err) { alert("فشل الاستعادة: " + err.message); }
-      };
-      r.readAsText(f);
     }
 
     initApp();
