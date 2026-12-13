@@ -1,0 +1,15 @@
+{
+  "app": "NABDH",
+  "latestVersion": "2.3.0",
+  "minSupportedVersion": "2.2.0",
+  "status": "published",
+  "mandatory": false,
+  "downloadUrl": "https://github.com/abwwd2862-eng/Omar/releases/latest/download/NABDH.apk",
+  "changelog": "إضافة إرسال الصور في الدردشة",
+  "announcement": "الإصدار الجديد من تطبيق نبض متاح الآن للتنزيل المباشر",
+  "targetMode": "all",
+  "targetPhones": [],
+  "targetEmails": [],
+  "websiteUrl": "https://abwwd2862-eng.github.io/Omar/",
+  "publishedAt": "2026-12-13T01:37:52.065Z"
+}
